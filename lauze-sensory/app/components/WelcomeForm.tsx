@@ -3,21 +3,76 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+type RadioField = {
+  label: string;
+  field: string;
+  options: string[];
+};
+
+const RADIO_FIELDS: RadioField[] = [
+  {
+    label: 'Sexe',
+    field: 'sexe',
+    options: ['Femme', 'Homme', 'Autre', 'Ne souhaite pas répondre'],
+  },
+  {
+    label: 'Expérience de la lauze',
+    field: 'experience_lauze',
+    options: ['Aucune', 'Occasionnelle', 'Régulière', 'Professionnelle'],
+  },
+  {
+    label: 'Casque utilisé',
+    field: 'casque',
+    options: ['Oui', 'Non'],
+  },
+  {
+    label: 'Volume',
+    field: 'volume_ecoute',
+    options: ['Faible', 'Moyen', 'Fort'],
+  },
+  {
+    label: 'Environnement sonore',
+    field: 'environnement_sonore',
+    options: ['Calme', 'Légèrement bruyant', 'Bruyant'],
+  },
+];
+
+const REQUIRED_FIELDS = ['sexe', 'experience_lauze', 'casque', 'volume_ecoute', 'environnement_sonore'];
+
 export default function WelcomeForm() {
-  const [name, setName] = useState('');
+  const [participant, setParticipant] = useState('');
+  const [echantillons, setEchantillons] = useState('');
+  const [modeleCasque, setModeleCasque] = useState('');
+  const [radios, setRadios] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const router = useRouter();
 
+  const setRadio = (field: string, value: string) =>
+    setRadios(prev => ({ ...prev, [field]: value }));
+
+  const canStart =
+    participant.trim().length > 0 &&
+    REQUIRED_FIELDS.every(f => !!radios[f]);
+
   const start = async () => {
-    if (!name.trim()) return;
+    if (!canStart) return;
     setLoading(true);
     setError('');
     try {
       const res = await fetch('/api/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ participant: name.trim() }),
+        body: JSON.stringify({
+          participant: participant.trim(),
+          sexe: radios.sexe,
+          experience_lauze: radios.experience_lauze,
+          echantillons: echantillons.trim() || null,
+          casque: radios.casque,
+          modele_casque: modeleCasque.trim() || null,
+          volume_ecoute: radios.volume_ecoute,
+          environnement_sonore: radios.environnement_sonore,
+        }),
       });
       if (!res.ok) {
         const d = await res.json();
@@ -33,28 +88,131 @@ export default function WelcomeForm() {
 
   return (
     <div>
-      <div className="field" style={{ marginTop: '2rem' }}>
-        <label htmlFor="name">Votre prénom</label>
-        <input
-          id="name"
-          type="text"
-          className="name-input"
-          value={name}
-          onChange={e => setName(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && name.trim() && !loading && start()}
-          placeholder="Prénom"
-          autoFocus
-          autoComplete="off"
-        />
+      {/* Informations générales */}
+      <div className="form-section">
+        <h2 className="form-section-title">Informations générales</h2>
+
+        <div className="field">
+          <label htmlFor="participant">Identifiant (prénom ou n° attribué)</label>
+          <input
+            id="participant"
+            type="text"
+            className="name-input"
+            value={participant}
+            onChange={e => setParticipant(e.target.value)}
+            placeholder="Prénom ou numéro"
+            autoFocus
+            autoComplete="off"
+          />
+        </div>
+
+        {RADIO_FIELDS.slice(0, 2).map(rf => (
+          <div key={rf.field} className="field">
+            <label>{rf.label}</label>
+            <div className="radio-group">
+              {rf.options.map(opt => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`radio-option${radios[rf.field] === opt ? ' selected' : ''}`}
+                  onClick={() => setRadio(rf.field, opt)}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
+
+      <hr className="divider" />
+
+      {/* Conditions d'écoute */}
+      <div className="form-section">
+        <h2 className="form-section-title">Conditions d'écoute</h2>
+
+        <div className="field">
+          <label htmlFor="echantillons">
+            Échantillon(s) écouté(s){' '}
+            <span style={{ fontStyle: 'italic' }}>(facultatif)</span>
+          </label>
+          <input
+            id="echantillons"
+            type="text"
+            className="name-input"
+            value={echantillons}
+            onChange={e => setEchantillons(e.target.value)}
+            placeholder="Référence des échantillons…"
+            autoComplete="off"
+            style={{ maxWidth: '100%' }}
+          />
+        </div>
+
+        {RADIO_FIELDS.slice(2, 3).map(rf => (
+          <div key={rf.field} className="field">
+            <label>{rf.label}</label>
+            <div className="radio-group">
+              {rf.options.map(opt => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`radio-option${radios[rf.field] === opt ? ' selected' : ''}`}
+                  onClick={() => setRadio(rf.field, opt)}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="field">
+          <label htmlFor="modele">
+            Modèle de casque / matériel{' '}
+            <span style={{ fontStyle: 'italic' }}>(facultatif)</span>
+          </label>
+          <input
+            id="modele"
+            type="text"
+            className="name-input"
+            value={modeleCasque}
+            onChange={e => setModeleCasque(e.target.value)}
+            placeholder="Ex. Sony WH-1000XM5…"
+            autoComplete="off"
+            style={{ maxWidth: '100%' }}
+          />
+        </div>
+
+        {RADIO_FIELDS.slice(3).map(rf => (
+          <div key={rf.field} className="field">
+            <label>{rf.label}</label>
+            <div className="radio-group">
+              {rf.options.map(opt => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`radio-option${radios[rf.field] === opt ? ' selected' : ''}`}
+                  onClick={() => setRadio(rf.field, opt)}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
       {error && <div className="alert alert-error">{error}</div>}
+
+      {!canStart && participant.trim() && (
+        <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '1rem' }}>
+          Veuillez renseigner tous les champs obligatoires.
+        </p>
+      )}
+
       <div className="page-actions">
-        <button
-          className="btn"
-          onClick={start}
-          disabled={!name.trim() || loading}
-        >
-          {loading ? 'Préparation…' : 'Commencer'}
+        <button className="btn" onClick={start} disabled={!canStart || loading}>
+          {loading ? 'Préparation…' : 'Commencer l\'évaluation'}
         </button>
       </div>
     </div>

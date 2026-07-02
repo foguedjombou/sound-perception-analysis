@@ -6,21 +6,18 @@ export default function Home() {
       <h1>Évaluation sensorielle des lauzes</h1>
       <div className="welcome-intro">
         <p>
-          Vous allez écouter 5 sons de lauzes frappées au marteau et les évaluer
-          en deux phases.
+          Vous allez écouter <strong>5 sons</strong> de lauzes frappées au marteau
+          et compléter un questionnaire d'évaluation psychoacoustique pour chacun.
         </p>
         <p>
-          <strong>Phase 1 — Écoute libre (5 sons) :</strong> pour chaque son,
-          notez librement les mots qui vous viennent à l'esprit.
+          Pour chaque son, vous remplirez une impression globale, des descripteurs
+          libres, des descripteurs psychoacoustiques et des hypothèses sur la pierre.
+          À la fin, une comparaison entre les sons vous sera demandée.
         </p>
         <p>
-          <strong>Phase 2 — Notation structurée (les mêmes 5 sons) :</strong>
-          positionnez 6 curseurs pour décrire chaque son selon des paires
-          de qualités opposées.
-        </p>
-        <p>
-          Durée estimée : 10 à 15 minutes. Vous pouvez réécouter chaque son
-          autant de fois que vous le souhaitez. Utilisez de préférence un casque.
+          Durée estimée : 20 à 30 minutes. Vous pouvez réécouter chaque son
+          autant de fois que vous le souhaitez.
+          <strong> L'utilisation d'un casque est recommandée.</strong>
         </p>
       </div>
       <WelcomeForm />
