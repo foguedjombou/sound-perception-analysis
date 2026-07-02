@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminCookie } from '@/lib/auth';
-import db from '@/lib/db';
+import { batch } from '@/lib/db';
 
 export async function DELETE(
   req: NextRequest,
@@ -13,12 +13,11 @@ export async function DELETE(
 
   const { id } = await params;
 
-  const deleteSession = db.transaction(() => {
-    db.prepare('DELETE FROM phase2_responses WHERE session_id = ?').run(id);
-    db.prepare('DELETE FROM phase1_responses WHERE session_id = ?').run(id);
-    db.prepare('DELETE FROM sessions WHERE id = ?').run(id);
-  });
-  deleteSession();
+  await batch([
+    { sql: 'DELETE FROM phase2_responses WHERE session_id = ?', args: [id] },
+    { sql: 'DELETE FROM phase1_responses WHERE session_id = ?', args: [id] },
+    { sql: 'DELETE FROM sessions WHERE id = ?', args: [id] },
+  ]);
 
   return NextResponse.json({ ok: true });
 }

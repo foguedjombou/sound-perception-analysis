@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminCookie } from '@/lib/auth';
-import db from '@/lib/db';
+import { query } from '@/lib/db';
 import { loadSounds } from '@/lib/sounds';
 
 function escapeField(value: unknown): string {
@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   const soundMetas = loadSounds();
   const metaMap = new Map(soundMetas.map(s => [s.filename, s]));
 
-  const rows = db.prepare(`
+  const result = await query(`
     SELECT
       s.id AS session_id,
       s.participant,
@@ -44,7 +44,9 @@ export async function GET(req: NextRequest) {
     JOIN phase1_responses p1 ON p1.session_id = s.id
     JOIN phase2_responses p2 ON p2.session_id = s.id AND p2.sound_idx = p1.sound_idx
     ORDER BY s.started_at, p1.sound_idx
-  `).all() as Record<string, unknown>[];
+  `);
+
+  const rows = result.rows as unknown as Record<string, unknown>[];
 
   const header = [
     'session_id', 'participant', 'started_at', 'completed_at',
@@ -88,7 +90,6 @@ export async function GET(req: NextRequest) {
     ].join(',');
   });
 
-  // UTF-8 BOM + header + data
   const csv = '﻿' + [header, ...lines].join('\r\n');
   const date = new Date().toISOString().slice(0, 10);
 

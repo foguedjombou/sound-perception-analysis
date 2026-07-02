@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import db from '@/lib/db';
+import { query } from '@/lib/db';
 import EvalForm from '@/app/components/EvalForm';
 
 interface P1Row {
@@ -34,21 +34,25 @@ export default async function Phase1Page({
   const soundIdx = parseInt(idxStr, 10);
   if (isNaN(soundIdx) || soundIdx < 0 || soundIdx > 4) notFound();
 
-  const p1 = db
-    .prepare('SELECT filename, play_count, free_words, free_definitions FROM phase1_responses WHERE session_id = ? AND sound_idx = ?')
-    .get(id, soundIdx) as P1Row | undefined;
+  const p1Result = await query(
+    'SELECT filename, play_count, free_words, free_definitions FROM phase1_responses WHERE session_id = ? AND sound_idx = ?',
+    [id, soundIdx]
+  );
+  const p1 = p1Result.rows[0] as unknown as P1Row | undefined;
 
   if (!p1) notFound();
 
-  const p2 = db
-    .prepare(`SELECT
+  const p2Result = await query(
+    `SELECT
         mat_cristallin, creux_plein, grave_aigu,
         sourd_metallique, dense_leger, court_long,
         mat_cristallin_touched, creux_plein_touched, grave_aigu_touched,
         sourd_metallique_touched, dense_leger_touched, court_long_touched,
         comment
-      FROM phase2_responses WHERE session_id = ? AND sound_idx = ?`)
-    .get(id, soundIdx) as P2Row | undefined;
+      FROM phase2_responses WHERE session_id = ? AND sound_idx = ?`,
+    [id, soundIdx]
+  );
+  const p2 = p2Result.rows[0] as unknown as P2Row | undefined;
 
   const initialSliders = {
     mat_cristallin: { value: p2?.mat_cristallin ?? 5, touched: !!(p2?.mat_cristallin_touched) },

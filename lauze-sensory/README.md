@@ -79,15 +79,11 @@ Fonctionnalités :
 
 ## Déploiement — Pourquoi pas Vercel ?
 
-**Vercel n'est pas compatible avec cette app.** Deux raisons :
+**Vercel n'est pas compatible avec cette app.**
 
-1. `better-sqlite3` utilise des binaires natifs compilés pour une plateforme
-   spécifique. Vercel exécute du code dans des fonctions serverless éphémères
-   où ces binaires ne peuvent pas être chargés correctement.
-2. Même si c'était possible, Vercel ne dispose pas d'un système de fichiers
-   persistant : la base de données SQLite serait détruite à chaque redémarrage.
-
-Utilisez **Railway** à la place.
+Vercel ne dispose pas d'un système de fichiers persistant : la base de données
+SQLite serait détruite à chaque redémarrage. Utilisez **Railway** ou
+**Hostinger (Node.js)** à la place.
 
 ---
 
@@ -206,6 +202,10 @@ remplacés par ` / `. Compatible avec `pandas.read_csv("export.csv")`.
 **La base de données est réinitialisée à chaque redémarrage (Railway)**
 → Vérifiez que le volume est bien monté sur `/app/data` et que `DATA_DIR=/app/data`
   est défini dans les variables d'environnement.
+
+**Erreur `node-gyp` ou Python lors du `npm install` (Hostinger)**
+→ Cette erreur n'existe plus. L'app utilise désormais `@libsql/client` qui
+  distribue des binaires pré-compilés — aucune compilation C++ ni Python requis.
 
 **L'audio ne se charge pas**
 → Vérifiez que les fichiers sont dans `public/sounds/` (et non dans un sous-dossier).

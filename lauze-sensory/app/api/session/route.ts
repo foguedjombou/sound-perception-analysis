@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'crypto';
-import db from '@/lib/db';
+import { batch } from '@/lib/db';
 import { loadSounds, drawStratified } from '@/lib/sounds';
 
 export async function POST(req: NextRequest) {
@@ -23,28 +23,22 @@ export async function POST(req: NextRequest) {
   const id = randomBytes(5).toString('hex');
   const now = new Date().toISOString();
 
-  const insertSession = db.prepare(`
-    INSERT INTO sessions (id, participant, started_at, sound_ids)
-    VALUES (?, ?, ?, ?)
-  `);
-  const insertP1 = db.prepare(`
-    INSERT INTO phase1_responses (session_id, sound_idx, filename, saved_at)
-    VALUES (?, ?, ?, ?)
-  `);
-  const insertP2 = db.prepare(`
-    INSERT INTO phase2_responses (session_id, sound_idx, filename, saved_at)
-    VALUES (?, ?, ?, ?)
-  `);
+  const stmts = [
+    {
+      sql: 'INSERT INTO sessions (id, participant, started_at, sound_ids) VALUES (?, ?, ?, ?)',
+      args: [id, participant, now, JSON.stringify(drawn.map(s => s.filename))],
+    },
+    ...drawn.map((s, i) => ({
+      sql: 'INSERT INTO phase1_responses (session_id, sound_idx, filename, saved_at) VALUES (?, ?, ?, ?)',
+      args: [id, i, s.filename, now],
+    })),
+    ...drawn.map((s, i) => ({
+      sql: 'INSERT INTO phase2_responses (session_id, sound_idx, filename, saved_at) VALUES (?, ?, ?, ?)',
+      args: [id, i, s.filename, now],
+    })),
+  ];
 
-  const createSession = db.transaction(() => {
-    insertSession.run(id, participant, now, JSON.stringify(drawn.map(s => s.filename)));
-    for (let i = 0; i < drawn.length; i++) {
-      insertP1.run(id, i, drawn[i].filename, now);
-      insertP2.run(id, i, drawn[i].filename, now);
-    }
-  });
-
-  createSession();
+  await batch(stmts);
 
   return NextResponse.json({ id, sounds: drawn });
 }

@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import db from '@/lib/db';
+import { query } from '@/lib/db';
 
 export async function PATCH(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  db.prepare('UPDATE sessions SET completed_at = ? WHERE id = ?').run(
+  await query('UPDATE sessions SET completed_at = ? WHERE id = ?', [
     new Date().toISOString(),
-    id
-  );
+    id,
+  ]);
   return NextResponse.json({ ok: true });
 }

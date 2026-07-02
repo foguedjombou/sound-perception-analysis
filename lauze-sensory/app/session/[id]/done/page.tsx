@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import db from '@/lib/db';
+import { query } from '@/lib/db';
 
 interface Session {
   participant: string;
@@ -12,9 +12,11 @@ export default async function DonePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const session = db
-    .prepare('SELECT participant, completed_at FROM sessions WHERE id = ?')
-    .get(id) as Session | undefined;
+  const result = await query(
+    'SELECT participant, completed_at FROM sessions WHERE id = ?',
+    [id]
+  );
+  const session = result.rows[0] as unknown as Session | undefined;
 
   if (!session) notFound();
 
