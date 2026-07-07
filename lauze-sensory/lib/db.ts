@@ -107,6 +107,7 @@ const SESSION_MIGRATIONS = [
   'ALTER TABLE sessions ADD COLUMN modele_casque TEXT',
   'ALTER TABLE sessions ADD COLUMN volume_ecoute TEXT',
   'ALTER TABLE sessions ADD COLUMN environnement_sonore TEXT',
+  'ALTER TABLE sessions ADD COLUMN expert_id INTEGER',
 ];
 
 const g = globalThis as unknown as { _lauze_db?: Client; _lauze_ready?: Promise<void> };

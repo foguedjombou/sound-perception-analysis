@@ -9,7 +9,14 @@ export default async function Phase1Page({
 }) {
   const { id, idx: idxStr } = await params;
   const soundIdx = parseInt(idxStr, 10);
-  if (isNaN(soundIdx) || soundIdx < 0 || soundIdx > 4) notFound();
+  if (isNaN(soundIdx) || soundIdx < 0) notFound();
+
+  const sessionRow = await query('SELECT sound_ids FROM sessions WHERE id = ?', [id]);
+  const sessionData = sessionRow.rows[0] as unknown as { sound_ids: string } | undefined;
+  if (!sessionData) notFound();
+  const soundIds: string[] = JSON.parse(sessionData.sound_ids as string);
+  const total = soundIds.length;
+  if (soundIdx >= total) notFound();
 
   const result = await query(
     `SELECT filename, play_count,
@@ -81,7 +88,7 @@ export default async function Phase1Page({
 
   return (
     <main className="container">
-      <EvalForm sessionId={id} soundIdx={soundIdx} initial={initial} />
+      <EvalForm sessionId={id} soundIdx={soundIdx} total={total} initial={initial} />
     </main>
   );
 }

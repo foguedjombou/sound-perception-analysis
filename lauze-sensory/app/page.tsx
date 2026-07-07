@@ -6,7 +6,7 @@ export default function Home() {
       <h1>Évaluation sensorielle des lauzes</h1>
       <div className="welcome-intro">
         <p>
-          Vous allez écouter <strong>5 sons</strong> de lauzes frappées au marteau
+          Vous allez écouter <strong>3 sons</strong> de lauzes frappées au marteau
           et compléter un questionnaire d'évaluation psychoacoustique pour chacun.
         </p>
         <p>

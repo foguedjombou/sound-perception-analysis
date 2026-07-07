@@ -28,8 +28,7 @@ export async function GET(req: NextRequest) {
     SELECT
       COUNT(*) AS total_sessions,
       COUNT(completed_at) AS completed_sessions,
-      (SELECT COALESCE(SUM(play_count),0) FROM phase1_responses) +
-      (SELECT COALESCE(SUM(play_count),0) FROM phase2_responses) AS total_plays
+      (SELECT COALESCE(SUM(play_count),0) FROM sound_responses) AS total_plays
     FROM sessions
   `);
 
@@ -49,6 +48,8 @@ export async function DELETE(req: NextRequest) {
   }
 
   await batch([
+    { sql: 'DELETE FROM comparison_responses' },
+    { sql: 'DELETE FROM sound_responses' },
     { sql: 'DELETE FROM phase2_responses' },
     { sql: 'DELETE FROM phase1_responses' },
     { sql: 'DELETE FROM sessions' },

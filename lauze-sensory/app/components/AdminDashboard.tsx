@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 interface Session {
   id: string;
   participant: string;
+  expert_id: number | null;
   started_at: string;
   completed_at: string | null;
   sound_ids: string;
@@ -126,6 +127,7 @@ export default function AdminDashboard({ sessions: initialSessions, totals: init
           <table className="admin-table">
             <thead>
               <tr>
+                <th>Expert</th>
                 <th>Participant</th>
                 <th>Début</th>
                 <th>Fin</th>
@@ -137,6 +139,7 @@ export default function AdminDashboard({ sessions: initialSessions, totals: init
             <tbody>
               {sessions.map(s => (
                 <tr key={s.id}>
+                  <td style={{ whiteSpace: 'nowrap' }}>{s.expert_id != null ? `E${s.expert_id}` : '—'}</td>
                   <td>{s.participant}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(s.started_at)}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{s.completed_at ? fmtDate(s.completed_at) : '—'}</td>

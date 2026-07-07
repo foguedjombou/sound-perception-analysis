@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { EXPERTS } from '@/lib/experts';
 
 type RadioField = {
   label: string;
@@ -40,6 +41,7 @@ const RADIO_FIELDS: RadioField[] = [
 const REQUIRED_FIELDS = ['sexe', 'experience_lauze', 'casque', 'volume_ecoute', 'environnement_sonore'];
 
 export default function WelcomeForm() {
+  const [expertId, setExpertId] = useState<number | null>(null);
   const [participant, setParticipant] = useState('');
   const [echantillons, setEchantillons] = useState('');
   const [modeleCasque, setModeleCasque] = useState('');
@@ -52,6 +54,7 @@ export default function WelcomeForm() {
     setRadios(prev => ({ ...prev, [field]: value }));
 
   const canStart =
+    expertId !== null &&
     participant.trim().length > 0 &&
     REQUIRED_FIELDS.every(f => !!radios[f]);
 
@@ -64,6 +67,7 @@ export default function WelcomeForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          expert_id: expertId,
           participant: participant.trim(),
           sexe: radios.sexe,
           experience_lauze: radios.experience_lauze,
@@ -88,6 +92,28 @@ export default function WelcomeForm() {
 
   return (
     <div>
+      {/* Sélection de l'expert */}
+      <div className="form-section">
+        <h2 className="form-section-title">Identification</h2>
+        <div className="field">
+          <label>Qui êtes-vous ?</label>
+          <div className="radio-group">
+            {EXPERTS.map(e => (
+              <button
+                key={e.id}
+                type="button"
+                className={`radio-option${expertId === e.id ? ' selected' : ''}`}
+                onClick={() => setExpertId(e.id)}
+              >
+                {e.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <hr className="divider" />
+
       {/* Informations générales */}
       <div className="form-section">
         <h2 className="form-section-title">Informations générales</h2>
@@ -204,9 +230,9 @@ export default function WelcomeForm() {
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      {!canStart && participant.trim() && (
+      {!canStart && (expertId !== null || participant.trim().length > 0) && (
         <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '1rem' }}>
-          Veuillez renseigner tous les champs obligatoires.
+          Veuillez sélectionner un expert et renseigner tous les champs obligatoires.
         </p>
       )}
 

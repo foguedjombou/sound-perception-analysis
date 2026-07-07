@@ -76,3 +76,31 @@ export function drawStratified(pool: SoundMeta[]): SoundMeta[] {
 
   return selected;
 }
+
+export function drawForExpert(pool: SoundMeta[], lauzes: number[]): SoundMeta[] {
+  const byLauze = new Map<number, SoundMeta[]>();
+  for (const s of pool) {
+    if (!byLauze.has(s.lauze)) byLauze.set(s.lauze, []);
+    byLauze.get(s.lauze)!.push(s);
+  }
+
+  const selected: SoundMeta[] = [];
+  for (const lauze of lauzes) {
+    const group = byLauze.get(lauze);
+    if (group && group.length > 0) {
+      selected.push(group[Math.floor(Math.random() * group.length)]);
+    }
+  }
+
+  // Fallback: fill to 3 if a lauze was missing
+  if (selected.length < lauzes.length) {
+    const used = new Set(selected.map(s => s.filename));
+    const remaining = shuffle(pool.filter(s => !used.has(s.filename)));
+    for (const s of remaining) {
+      if (selected.length >= lauzes.length) break;
+      selected.push(s);
+    }
+  }
+
+  return selected;
+}

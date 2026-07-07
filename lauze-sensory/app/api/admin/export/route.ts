@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminCookie } from '@/lib/auth';
 import { query } from '@/lib/db';
 import { loadSounds } from '@/lib/sounds';
+import { getExpert } from '@/lib/experts';
 
 function esc(value: unknown): string {
   if (value === null || value === undefined) return '""';
@@ -27,6 +28,7 @@ export async function GET(req: NextRequest) {
     SELECT
       s.id AS session_id,
       s.participant, s.started_at, s.completed_at,
+      s.expert_id,
       s.sexe, s.experience_lauze, s.echantillons,
       s.casque, s.modele_casque, s.volume_ecoute, s.environnement_sonore,
       sr.sound_idx, sr.filename, sr.play_count,
@@ -53,6 +55,7 @@ export async function GET(req: NextRequest) {
 
   const header = [
     'session_id', 'participant', 'started_at', 'completed_at',
+    'expert_id', 'expert_nom',
     'sexe', 'experience_lauze', 'echantillons', 'casque', 'modele_casque',
     'volume_ecoute', 'environnement_sonore',
     'son_label', 'filename', 'lauze', 'experience',
@@ -76,6 +79,8 @@ export async function GET(req: NextRequest) {
       esc(r.participant),
       esc(r.started_at),
       esc(r.completed_at),
+      num(r.expert_id),
+      esc(getExpert(r.expert_id as number)?.name ?? ''),
       esc(r.sexe),
       esc(r.experience_lauze),
       esc(r.echantillons),

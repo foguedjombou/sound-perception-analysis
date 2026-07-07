@@ -7,6 +7,7 @@ import AdminDashboard from '@/app/components/AdminDashboard';
 interface SessionRow {
   id: string;
   participant: string;
+  expert_id: number | null;
   started_at: string;
   completed_at: string | null;
   sound_ids: string;
@@ -24,20 +25,31 @@ export default async function AdminPage() {
   if (!verifyAdminCookie(token)) redirect('/admin/login');
 
   const sessionsResult = await query(
-    `SELECT id, participant, started_at, completed_at, sound_ids
+    `SELECT id, participant, expert_id, started_at, completed_at, sound_ids
      FROM sessions ORDER BY started_at DESC`
   );
-  const sessions = sessionsResult.rows as unknown as SessionRow[];
+  const sessions: SessionRow[] = sessionsResult.rows.map(r => ({
+    id: String(r.id ?? ''),
+    participant: String(r.participant ?? ''),
+    expert_id: r.expert_id != null ? Number(r.expert_id) : null,
+    started_at: String(r.started_at ?? ''),
+    completed_at: r.completed_at != null ? String(r.completed_at) : null,
+    sound_ids: String(r.sound_ids ?? '[]'),
+  }));
 
   const totalsResult = await query(
     `SELECT
       COUNT(*) AS total_sessions,
       COUNT(completed_at) AS completed_sessions,
-      (SELECT COALESCE(SUM(play_count),0) FROM phase1_responses) +
-      (SELECT COALESCE(SUM(play_count),0) FROM phase2_responses) AS total_plays
+      (SELECT COALESCE(SUM(play_count),0) FROM sound_responses) AS total_plays
      FROM sessions`
   );
-  const totals = totalsResult.rows[0] as unknown as Totals;
+  const tr = totalsResult.rows[0];
+  const totals: Totals = {
+    total_sessions: Number(tr?.total_sessions ?? 0),
+    completed_sessions: Number(tr?.completed_sessions ?? 0),
+    total_plays: tr?.total_plays != null ? Number(tr.total_plays) : null,
+  };
 
   return (
     <main className="container">

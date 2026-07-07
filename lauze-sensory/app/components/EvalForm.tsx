@@ -73,12 +73,13 @@ interface Initial {
 interface Props {
   sessionId: string;
   soundIdx: number;
+  total: number;
   initial: Initial;
 }
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-export default function EvalForm({ sessionId, soundIdx, initial }: Props) {
+export default function EvalForm({ sessionId, soundIdx, total, initial }: Props) {
   const router = useRouter();
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playCountRef = useRef(initial.play_count);
@@ -214,14 +215,13 @@ export default function EvalForm({ sessionId, soundIdx, initial }: Props) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(buildPayload()),
     });
-    if (soundIdx < 4) {
+    if (soundIdx < total - 1) {
       router.push(`/session/${sessionId}/phase1/${soundIdx + 1}`);
     } else {
       router.push(`/session/${sessionId}/compare`);
     }
   };
 
-  const total = 5;
   const progressPct = ((soundIdx + 1) / total) * 100;
   const sonLabel = String.fromCharCode(65 + soundIdx); // A, B, C, D, E
 
@@ -439,7 +439,7 @@ export default function EvalForm({ sessionId, soundIdx, initial }: Props) {
         <button className="btn" onClick={next} disabled={!canContinue || saving}>
           {saving
             ? 'Sauvegarde…'
-            : soundIdx < 4
+            : soundIdx < total - 1
             ? 'Son suivant'
             : 'Passer à la comparaison'}
         </button>
