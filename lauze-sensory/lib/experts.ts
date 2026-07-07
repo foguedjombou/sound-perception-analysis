@@ -1,19 +1,15 @@
+import expertsConfig from './experts.json';
+
 export interface Expert {
   id: number;
   name: string;
-  lauzes: [number, number, number];
+  /** Fichiers .wav (dans public/sounds/) attribués à ce parcours, dans l'ordre d'écoute. */
+  sounds: string[];
 }
 
-// 6 experts, each assigned 3 distinct lauze numbers.
-// Each lauze (1-9) appears exactly twice across all experts.
-export const EXPERTS: Expert[] = [
-  { id: 1, name: 'Expert 1', lauzes: [1, 2, 3] },
-  { id: 2, name: 'Expert 2', lauzes: [4, 5, 6] },
-  { id: 3, name: 'Expert 3', lauzes: [7, 8, 9] },
-  { id: 4, name: 'Expert 4', lauzes: [1, 5, 9] },
-  { id: 5, name: 'Expert 5', lauzes: [2, 6, 7] },
-  { id: 6, name: 'Expert 6', lauzes: [3, 4, 8] },
-];
+// La liste des experts et les sons attribués sont définis dans experts.json.
+// Modifier ce fichier JSON suffit pour changer les sons chargés par expert.
+export const EXPERTS: Expert[] = expertsConfig.experts;
 
 export function getExpert(id: number): Expert | undefined {
   return EXPERTS.find(e => e.id === id);

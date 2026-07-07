@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomBytes } from 'crypto';
 import { query, batch } from '@/lib/db';
-import { loadSounds, drawForExpert } from '@/lib/sounds';
+import { loadSounds, selectForExpert } from '@/lib/sounds';
 import { getExpert } from '@/lib/experts';
 
 export async function POST(req: NextRequest) {
@@ -35,7 +35,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const drawn = drawForExpert(pool, expert.lauzes);
+  const drawn = selectForExpert(pool, expert.sounds);
+  if (drawn.length === 0) {
+    return NextResponse.json(
+      { error: `Aucun son valide n'est attribué à ${expert.name}. Vérifiez lib/experts.json.` },
+      { status: 500 }
+    );
+  }
+
   const id = randomBytes(5).toString('hex');
   const now = new Date().toISOString();
 

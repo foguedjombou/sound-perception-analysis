@@ -77,30 +77,35 @@ export function drawStratified(pool: SoundMeta[]): SoundMeta[] {
   return selected;
 }
 
-export function drawForExpert(pool: SoundMeta[], lauzes: number[]): SoundMeta[] {
-  const byLauze = new Map<number, SoundMeta[]>();
-  for (const s of pool) {
-    if (!byLauze.has(s.lauze)) byLauze.set(s.lauze, []);
-    byLauze.get(s.lauze)!.push(s);
-  }
+// Construit des métadonnées "au mieux" pour un fichier hors pattern son_isole_...
+// (lauze/experience/etc. à 0 si le nom n'est pas décodable).
+function metaFromFilename(filename: string): SoundMeta {
+  const m = PATTERN.exec(filename);
+  return {
+    filename,
+    lauze: m ? parseInt(m[1], 10) : 0,
+    experience: m ? parseInt(m[2], 10) : 0,
+    take: m ? parseInt(m[3], 10) : 0,
+    idx: m ? parseInt(m[4], 10) : 0,
+  };
+}
 
+// Résout la liste de fichiers attribués à un expert (voir experts.json) vers
+// leurs métadonnées, en conservant l'ordre déclaré. Un fichier présent dans
+// public/sounds/ est accepté même s'il ne suit pas le nommage son_isole_...
+// Les fichiers réellement absents du disque sont ignorés (avec un avertissement).
+export function selectForExpert(pool: SoundMeta[], filenames: string[]): SoundMeta[] {
+  const byName = new Map(pool.map(s => [s.filename, s]));
   const selected: SoundMeta[] = [];
-  for (const lauze of lauzes) {
-    const group = byLauze.get(lauze);
-    if (group && group.length > 0) {
-      selected.push(group[Math.floor(Math.random() * group.length)]);
+  for (const name of filenames) {
+    const existing = byName.get(name);
+    if (existing) {
+      selected.push(existing);
+    } else if (fs.existsSync(path.join(soundsDir, name))) {
+      selected.push(metaFromFilename(name));
+    } else {
+      console.warn(`[experts] son attribué introuvable dans public/sounds/: ${name}`);
     }
   }
-
-  // Fallback: fill to 3 if a lauze was missing
-  if (selected.length < lauzes.length) {
-    const used = new Set(selected.map(s => s.filename));
-    const remaining = shuffle(pool.filter(s => !used.has(s.filename)));
-    for (const s of remaining) {
-      if (selected.length >= lauzes.length) break;
-      selected.push(s);
-    }
-  }
-
   return selected;
 }

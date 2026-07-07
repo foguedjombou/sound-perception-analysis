@@ -1,0 +1,59 @@
+{
+  "_comment": "Chaque expert = un parcours d'écoute. Le champ 'sounds' liste les fichiers .wav (présents dans public/sounds/) qui seront chargés, DANS CET ORDRE, pour cet expert. Modifiez librement cette liste pour attribuer d'autres sons. Les noms doivent correspondre exactement aux fichiers de public/sounds/.",
+  "experts": [
+    {
+      "id": 1,
+      "name": "Expert 1",
+      "sounds": [
+        "Questionnaire_Lauze1.wav",
+        "son_isole_lauze2_expe1-1_1.wav",
+        "son_isole_lauze3_expe1-1_1.wav"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Expert 2",
+      "sounds": [
+        "Questionnaire_Lauze1.wav",
+        "son_isole_lauze5_expe1-1_1.wav",
+        "son_isole_lauze6_expe1-1_1.wav"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Expert 3",
+      "sounds": [
+        "Questionnaire_Lauze1.wav",
+        "son_isole_lauze8_expe1-1_1.wav",
+        "son_isole_lauze9_expe1-1_1.wav"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Expert 4",
+      "sounds": [
+        "son_isole_lauze1_expe1-1_2.wav",
+        "son_isole_lauze5_expe1-1_2.wav",
+        "son_isole_lauze9_expe1-1_2.wav"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Expert 5",
+      "sounds": [
+        "son_isole_lauze2_expe1-1_2.wav",
+        "son_isole_lauze6_expe1-1_2.wav",
+        "son_isole_lauze7_expe1-1_2.wav"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Expert 6",
+      "sounds": [
+        "son_isole_lauze3_expe1-1_2.wav",
+        "son_isole_lauze4_expe1-1_2.wav",
+        "son_isole_lauze8_expe1-1_2.wav"
+      ]
+    }
+  ]
+}
