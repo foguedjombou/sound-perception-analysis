@@ -5,7 +5,6 @@ import ComparisonForm from '@/app/components/ComparisonForm';
 interface CompRow {
   meilleure: string | null;
   moins_bonne: string | null;
-  classement: string | null;
 }
 
 export default async function ComparePage({
@@ -23,17 +22,13 @@ export default async function ComparePage({
   if (!session) notFound();
 
   const soundIds: string[] = JSON.parse(session.sound_ids);
-  const labels = soundIds.map((_, i) => String.fromCharCode(65 + i)); // A, B, C, D, E
+  const labels = soundIds.map((_, i) => String(i + 1)); // 1, 2, 3…
 
   const compResult = await query(
-    'SELECT meilleure, moins_bonne, classement FROM comparison_responses WHERE session_id = ?',
+    'SELECT meilleure, moins_bonne FROM comparison_responses WHERE session_id = ?',
     [id]
   );
   const existing = compResult.rows[0] as unknown as CompRow | undefined;
-
-  const initialClassement: string[] = existing?.classement
-    ? JSON.parse(existing.classement)
-    : [...labels];
 
   return (
     <main className="container">
@@ -42,7 +37,6 @@ export default async function ComparePage({
         labels={labels}
         initialMeilleure={existing?.meilleure ?? null}
         initialMoinsBonne={existing?.moins_bonne ?? null}
-        initialClassement={initialClassement}
       />
     </main>
   );

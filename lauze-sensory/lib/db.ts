@@ -59,8 +59,35 @@ const SCHEMA: string[] = [
     adaptation_toiture_t INTEGER NOT NULL DEFAULT 0,
     certitude INTEGER,
     certitude_t INTEGER NOT NULL DEFAULT 0,
+    forme_lauze TEXT, forme_lauze_autre TEXT,
+    epaisseur TEXT,
+    nature_geologique TEXT, nature_geologique_autre TEXT,
+    indices_forme TEXT,
     diagnostic TEXT,
     commentaire_final TEXT,
+    son_sonie INTEGER, son_hauteur INTEGER, son_rugosite INTEGER,
+    son_force_fluctuation INTEGER, son_acuite INTEGER, son_tonalite INTEGER,
+    son_asperite INTEGER, son_brillance INTEGER,
+    son_sonie_t INTEGER NOT NULL DEFAULT 0, son_hauteur_t INTEGER NOT NULL DEFAULT 0,
+    son_rugosite_t INTEGER NOT NULL DEFAULT 0, son_force_fluctuation_t INTEGER NOT NULL DEFAULT 0,
+    son_acuite_t INTEGER NOT NULL DEFAULT 0, son_tonalite_t INTEGER NOT NULL DEFAULT 0,
+    son_asperite_t INTEGER NOT NULL DEFAULT 0, son_brillance_t INTEGER NOT NULL DEFAULT 0,
+    lauze_qualite INTEGER, lauze_saine INTEGER, lauze_coherence INTEGER,
+    lauze_homogeneite INTEGER, lauze_confiance INTEGER,
+    lauze_qualite_t INTEGER NOT NULL DEFAULT 0, lauze_saine_t INTEGER NOT NULL DEFAULT 0,
+    lauze_coherence_t INTEGER NOT NULL DEFAULT 0, lauze_homogeneite_t INTEGER NOT NULL DEFAULT 0,
+    lauze_confiance_t INTEGER NOT NULL DEFAULT 0,
+    lauze_son_representatif TEXT,
+    ens_description TEXT, ens_ressemblance TEXT, ens_sort_du_lot TEXT,
+    ens_association TEXT, ens_indices TEXT, ens_mots_zones TEXT,
+    var_sonie INTEGER, var_hauteur INTEGER, var_rugosite INTEGER,
+    var_force_fluctuation INTEGER, var_acuite INTEGER, var_tonalite INTEGER,
+    var_asperite INTEGER, var_brillance INTEGER,
+    var_sonie_t INTEGER NOT NULL DEFAULT 0, var_hauteur_t INTEGER NOT NULL DEFAULT 0,
+    var_rugosite_t INTEGER NOT NULL DEFAULT 0, var_force_fluctuation_t INTEGER NOT NULL DEFAULT 0,
+    var_acuite_t INTEGER NOT NULL DEFAULT 0, var_tonalite_t INTEGER NOT NULL DEFAULT 0,
+    var_asperite_t INTEGER NOT NULL DEFAULT 0, var_brillance_t INTEGER NOT NULL DEFAULT 0,
+    var_diff_max TEXT, var_diff_min TEXT, var_revelateur TEXT, var_pourquoi TEXT,
     saved_at TEXT
   )`,
   `CREATE TABLE IF NOT EXISTS comparison_responses (
@@ -110,6 +137,36 @@ const SESSION_MIGRATIONS = [
   'ALTER TABLE sessions ADD COLUMN expert_id INTEGER',
 ];
 
+// Add new columns to sound_responses for existing DBs.
+// Sliders 1-5 (each with a _t "touched" flag) and free-text columns introduced
+// by the questionnaire rebuilt from the Word document.
+const NEW_SLIDER_COLS = [
+  'son_sonie', 'son_hauteur', 'son_rugosite', 'son_force_fluctuation',
+  'son_acuite', 'son_tonalite', 'son_asperite', 'son_brillance',
+  'lauze_qualite', 'lauze_saine', 'lauze_coherence', 'lauze_homogeneite', 'lauze_confiance',
+  'var_sonie', 'var_hauteur', 'var_rugosite', 'var_force_fluctuation',
+  'var_acuite', 'var_tonalite', 'var_asperite', 'var_brillance',
+];
+const NEW_TEXT_COLS = [
+  'lauze_son_representatif',
+  'ens_description', 'ens_ressemblance', 'ens_sort_du_lot',
+  'ens_association', 'ens_indices', 'ens_mots_zones',
+  'var_diff_max', 'var_diff_min', 'var_revelateur', 'var_pourquoi',
+];
+const SOUND_RESPONSE_MIGRATIONS = [
+  'ALTER TABLE sound_responses ADD COLUMN forme_lauze TEXT',
+  'ALTER TABLE sound_responses ADD COLUMN forme_lauze_autre TEXT',
+  'ALTER TABLE sound_responses ADD COLUMN epaisseur TEXT',
+  'ALTER TABLE sound_responses ADD COLUMN nature_geologique TEXT',
+  'ALTER TABLE sound_responses ADD COLUMN nature_geologique_autre TEXT',
+  'ALTER TABLE sound_responses ADD COLUMN indices_forme TEXT',
+  ...NEW_SLIDER_COLS.flatMap(c => [
+    `ALTER TABLE sound_responses ADD COLUMN ${c} INTEGER`,
+    `ALTER TABLE sound_responses ADD COLUMN ${c}_t INTEGER NOT NULL DEFAULT 0`,
+  ]),
+  ...NEW_TEXT_COLS.map(c => `ALTER TABLE sound_responses ADD COLUMN ${c} TEXT`),
+];
+
 const g = globalThis as unknown as { _lauze_db?: Client; _lauze_ready?: Promise<void> };
 
 function getClient(): Client {
@@ -125,6 +182,9 @@ function getClient(): Client {
         await client.execute(sql);
       }
       for (const sql of SESSION_MIGRATIONS) {
+        try { await client.execute(sql); } catch { /* column already exists */ }
+      }
+      for (const sql of SOUND_RESPONSE_MIGRATIONS) {
         try { await client.execute(sql); } catch { /* column already exists */ }
       }
     })();
