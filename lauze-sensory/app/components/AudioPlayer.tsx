@@ -7,6 +7,7 @@ interface Props {
   onPlayCountChange: (count: number) => void;
   initialPlayCount?: number;
   label?: string;
+  fixed?: boolean;
 }
 
 function pad(n: number) {
@@ -22,6 +23,7 @@ export default function AudioPlayer({
   onPlayCountChange,
   initialPlayCount = 0,
   label,
+  fixed = false,
 }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -75,7 +77,7 @@ export default function AudioPlayer({
   };
 
   return (
-    <div className="audio-player">
+    <div className={`audio-player${fixed ? ' audio-player-fixed' : ''}`}>
       {label && <div style={{ fontSize: '0.8rem', color: 'var(--label)', marginBottom: '0.5rem' }}>{label}</div>}
       <audio ref={audioRef} src={src} preload="metadata" />
       <div className="audio-controls">
