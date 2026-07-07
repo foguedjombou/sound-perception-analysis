@@ -6,17 +6,17 @@
       "name": "Expert 1",
       "sounds": [
         "Questionnaire_Lauze1.wav",
-        "son_isole_lauze2_expe1-1_1.wav",
-        "son_isole_lauze3_expe1-1_1.wav"
+        "Questionnaire_Lauze5.wav",
+        "Questionnaire_Lauze7.wav"
       ]
     },
     {
       "id": 2,
       "name": "Expert 2",
       "sounds": [
-        "Questionnaire_Lauze1.wav",
-        "son_isole_lauze5_expe1-1_1.wav",
-        "son_isole_lauze6_expe1-1_1.wav"
+        "Questionnaire_Lauze2.wav",
+        "Questionnaire_Lauze6.wav",
+        "Questionnaire_Lauze8.wav"
       ]
     },
     {
@@ -24,35 +24,35 @@
       "name": "Expert 3",
       "sounds": [
         "Questionnaire_Lauze1.wav",
-        "son_isole_lauze8_expe1-1_1.wav",
-        "son_isole_lauze9_expe1-1_1.wav"
+        "Questionnaire_Lauze3.wav",
+        "Questionnaire_Lauze7.wav"
       ]
     },
     {
       "id": 4,
       "name": "Expert 4",
       "sounds": [
-        "son_isole_lauze1_expe1-1_2.wav",
-        "son_isole_lauze5_expe1-1_2.wav",
-        "son_isole_lauze9_expe1-1_2.wav"
+        "Questionnaire_Lauze2.wav",
+        "Questionnaire_Lauze4.wav",
+        "Questionnaire_Lauze8.wav"
       ]
     },
     {
       "id": 5,
       "name": "Expert 5",
       "sounds": [
-        "son_isole_lauze2_expe1-1_2.wav",
-        "son_isole_lauze6_expe1-1_2.wav",
-        "son_isole_lauze7_expe1-1_2.wav"
+        "Questionnaire_Lauze3.wav",
+        "Questionnaire_Lauze6.wav",
+        "Questionnaire_Lauze9.wav"
       ]
     },
     {
       "id": 6,
       "name": "Expert 6",
       "sounds": [
-        "son_isole_lauze3_expe1-1_2.wav",
-        "son_isole_lauze4_expe1-1_2.wav",
-        "son_isole_lauze8_expe1-1_2.wav"
+        "Questionnaire_Lauze4.wav",
+        "Questionnaire_Lauze5.wav",
+        "Questionnaire_Lauze9.wav"
       ]
     }
   ]
