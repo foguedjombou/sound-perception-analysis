@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import AudioPlayer from './AudioPlayer';
+import AudioPlayer, { type AudioPlayerHandle } from './AudioPlayer';
 import SliderDescriptor from './SliderDescriptor';
 import { SLIDER_KEYS, TEXT_KEYS } from '@/lib/questionnaire';
 
@@ -124,8 +124,32 @@ interface Props {
 
 // ── Composant ────────────────────────────────────────────────────────────────
 
+function ReplayBtn({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        fontSize: '0.75rem',
+        padding: '0.2rem 0.6rem',
+        border: '1px solid var(--border)',
+        borderRadius: '4px',
+        background: 'transparent',
+        color: 'var(--label)',
+        cursor: 'pointer',
+        marginLeft: '0.75rem',
+        verticalAlign: 'middle',
+      }}
+    >
+      ▶ Réécouter
+    </button>
+  );
+}
+
 export default function EvalForm({ sessionId, soundIdx, total, initial }: Props) {
   const router = useRouter();
+  const audioRef = useRef<AudioPlayerHandle>(null);
+  const replay = useCallback(() => audioRef.current?.replay(), []);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playCountRef = useRef(initial.play_count);
 
@@ -253,6 +277,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* Audio */}
       <AudioPlayer
+        ref={audioRef}
         src={`/sounds/${encodeURIComponent(initial.filename)}`}
         onPlayCountChange={onPlayCount}
         initialPlayCount={initial.play_count}
@@ -262,6 +287,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
       {/* ══ Reconnaissance du son ══════════════════════════════════════════════ */}
       {/* Impression globale libre */}
       <div className="form-section-header">
+<<<<<<< Updated upstream
         <h2>Impression globale libre</h2>
         <p className="section-sub">Tous les champs sont facultatifs.</p>
       </div>
@@ -315,6 +341,36 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
           touched={sliders[QUALITE_SON.key].touched}
           onChange={v => setSlider(QUALITE_SON.key, v)}
         />
+=======
+        <h2>Partie 1 – Impression globale <ReplayBtn onClick={replay} /></h2>
+        <p className="section-sub">Positionnez-vous sur chaque échelle de 1 à 5.</p>
+      </div>
+
+      <div className="descriptors-block">
+        <div className="descriptors-header">
+          <span></span>
+          <span className="center-label">← 1 ——— 3 ——— 5 →</span>
+          <span></span>
+          <span></span>
+        </div>
+        {P1_DESCRIPTORS.map(d => (
+          <SliderDescriptor
+            key={d.key}
+            label={d.label}
+            leftLabel={d.left}
+            rightLabel={d.right}
+            value={p1[d.key].value}
+            touched={p1[d.key].touched}
+            onChange={v => onP1Change(d.key, v)}
+          />
+        ))}
+      </div>
+
+      {/* ── Partie 2 ──────────────────────────────────────────────────────── */}
+      <div className="form-section-header">
+        <h2>Partie 2 – Descripteurs libres <ReplayBtn onClick={replay} /></h2>
+        <p className="section-sub">Tous les champs sont facultatifs.</p>
+>>>>>>> Stashed changes
       </div>
 
       <div className="field">
@@ -335,7 +391,11 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* Partie B – Descripteurs psychoacoustiques du son */}
       <div className="form-section-header">
+<<<<<<< Updated upstream
         <h2>Descripteurs psychoacoustiques du son</h2>
+=======
+        <h2>Partie 3 – Descripteurs psychoacoustiques <ReplayBtn onClick={replay} /></h2>
+>>>>>>> Stashed changes
         <p className="section-sub">
           Pour chaque caractéristique, une brève définition est donnée. Positionnez-vous de 1 à 5.
         </p>
@@ -358,6 +418,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* ══ Qualification de la lauze (ensemble de ses sons) ═══════════════════ */}
       <div className="form-section-header">
+<<<<<<< Updated upstream
         <h2>Qualification de la lauze</h2>
         <p className="section-sub">
           Jugement d&apos;après l&apos;ensemble des sons de cette lauze.
@@ -429,6 +490,10 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         <p className="section-sub">
           Pour chaque attribut, les sons de cette lauze restent-ils constants ou varient-ils d&apos;un son à l&apos;autre ?
         </p>
+=======
+        <h2>Partie 4 – Hypothèses sur la pierre <ReplayBtn onClick={replay} /></h2>
+        <p className="section-sub">Selon vous, d'après le son, cette pierre est :</p>
+>>>>>>> Stashed changes
       </div>
 
       <div className="descriptors-block">
@@ -580,6 +645,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* Diagnostic (experts uniquement) */}
       <div className="form-section-header">
+<<<<<<< Updated upstream
         <h2>
           Diagnostic{' '}
           <span style={{ fontSize: '0.85rem', color: 'var(--label)', fontFamily: 'var(--font-sans)' }}>
@@ -589,6 +655,32 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         <p className="section-sub">
           En synthèse : quelle est votre conclusion sur ce que révèle le son ?
         </p>
+=======
+        <h2>Partie 5 – Niveau de certitude <ReplayBtn onClick={replay} /></h2>
+      </div>
+
+      <div className="descriptors-block">
+        <div className="descriptors-header">
+          <span></span>
+          <span className="center-label">← 1 ——— 3 ——— 5 →</span>
+          <span></span>
+          <span></span>
+        </div>
+        <SliderDescriptor
+          label="Je suis certain de mon jugement"
+          leftLabel="Pas du tout"
+          rightLabel="Tout à fait"
+          value={certitude.value}
+          touched={certitude.touched}
+          onChange={onCertitudeChange}
+        />
+      </div>
+
+      {/* ── Partie 6 ──────────────────────────────────────────────────────── */}
+      <div className="form-section-header">
+        <h2>Partie 6 – Diagnostic final <span style={{ fontSize: '0.85rem', color: 'var(--label)', fontFamily: 'var(--font-sans)' }}>(experts uniquement)</span> <ReplayBtn onClick={replay} /></h2>
+        <p className="section-sub">En synthèse, quelle est votre conclusion sur ce que révèle le son ?</p>
+>>>>>>> Stashed changes
       </div>
 
       <div className="field">

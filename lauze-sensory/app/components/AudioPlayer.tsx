@@ -1,12 +1,16 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useImperativeHandle, forwardRef } from 'react';
 
 interface Props {
   src: string;
   onPlayCountChange: (count: number) => void;
   initialPlayCount?: number;
   label?: string;
+}
+
+export interface AudioPlayerHandle {
+  replay: () => void;
 }
 
 function pad(n: number) {
@@ -17,12 +21,12 @@ function fmt(s: number) {
   return `${pad(s / 60)}:${pad(s % 60)}`;
 }
 
-export default function AudioPlayer({
+const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPlayer({
   src,
   onPlayCountChange,
   initialPlayCount = 0,
   label,
-}: Props) {
+}, ref) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -49,6 +53,19 @@ export default function AudioPlayer({
       a.removeEventListener('ended', onEnded);
     };
   }, []);
+
+  useImperativeHandle(ref, () => ({
+    replay() {
+      const a = audioRef.current;
+      if (!a) return;
+      a.currentTime = 0;
+      playCountRef.current += 1;
+      setPlayCountDisplay(playCountRef.current);
+      onPlayCountChange(playCountRef.current);
+      a.play();
+      setPlaying(true);
+    },
+  }));
 
   const toggle = () => {
     const a = audioRef.current;
@@ -109,4 +126,6 @@ export default function AudioPlayer({
       <div className="play-count">Écoutes : {playCountDisplay}</div>
     </div>
   );
-}
+});
+
+export default AudioPlayer;
