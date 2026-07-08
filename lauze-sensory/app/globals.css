@@ -187,6 +187,23 @@ h2 { font-size: 1.35rem; }
   margin-top: 0.5rem;
 }
 
+/* Player fixé dans la marge droite : accessible partout au défilement.
+   En dessous de 1280px (pas assez de place à côté du contenu), il reste
+   en haut du document, en flux normal. */
+@media (min-width: 1280px) {
+  .audio-player-fixed {
+    position: fixed;
+    top: 50%;
+    right: 2rem;
+    transform: translateY(-50%);
+    width: 240px;
+    margin-bottom: 0;
+    background: var(--bg);
+    z-index: 50;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
 /* Slider descriptor — grid moved to .slider-row */
 
 .pole {

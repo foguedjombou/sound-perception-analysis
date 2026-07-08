@@ -7,6 +7,7 @@ interface Props {
   onPlayCountChange: (count: number) => void;
   initialPlayCount?: number;
   label?: string;
+  fixed?: boolean;
 }
 
 export interface AudioPlayerHandle {
@@ -26,7 +27,12 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPlayer({
   onPlayCountChange,
   initialPlayCount = 0,
   label,
+<<<<<<< HEAD
 }, ref) {
+=======
+  fixed = false,
+}: Props) {
+>>>>>>> b5ea015abe01c84c9d5c6e3321aca5d488f9136b
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -92,7 +98,7 @@ const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPlayer({
   };
 
   return (
-    <div className="audio-player">
+    <div className={`audio-player${fixed ? ' audio-player-fixed' : ''}`}>
       {label && <div style={{ fontSize: '0.8rem', color: 'var(--label)', marginBottom: '0.5rem' }}>{label}</div>}
       <audio ref={audioRef} src={src} preload="metadata" />
       <div className="audio-controls">

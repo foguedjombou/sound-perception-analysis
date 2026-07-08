@@ -282,6 +282,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         onPlayCountChange={onPlayCount}
         initialPlayCount={initial.play_count}
         label={`Son ${sonLabel}`}
+        fixed
       />
 
       {/* ══ Reconnaissance du son ══════════════════════════════════════════════ */}
