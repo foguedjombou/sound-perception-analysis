@@ -65,7 +65,7 @@ const VAR_PSY = [
 const VAR_TEXT = [
   { key: 'var_diff_max', label: 'Sur quels attributs les sons de cette lauze diffèrent-ils le plus nettement ? (un des 7)' },
   { key: 'var_diff_min', label: 'Sur quels attributs sont-ils au contraire les plus semblables ? (un des 7)' },
-  { key: 'var_revelateur', label: 'Quel attribut vous semble le plus révélateur d\'un défaut sur cette lauze ? (un des 7)' },
+  { key: 'var_revelateur', label: 'Quels attributs vous semble le plus révélateur d\'un défaut sur cette lauze ? (un des 7)' },
   { key: 'var_pourquoi', label: 'Pourquoi ?' },
 ] as const;
 
