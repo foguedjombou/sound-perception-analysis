@@ -16,6 +16,7 @@ const SCHEMA: string[] = [
     sound_ids TEXT NOT NULL,
     sexe TEXT,
     experience_lauze TEXT,
+    experience_lauze_autre TEXT,
     echantillons TEXT,
     casque TEXT,
     modele_casque TEXT,
@@ -129,6 +130,7 @@ const SCHEMA: string[] = [
 const SESSION_MIGRATIONS = [
   'ALTER TABLE sessions ADD COLUMN sexe TEXT',
   'ALTER TABLE sessions ADD COLUMN experience_lauze TEXT',
+  'ALTER TABLE sessions ADD COLUMN experience_lauze_autre TEXT',
   'ALTER TABLE sessions ADD COLUMN echantillons TEXT',
   'ALTER TABLE sessions ADD COLUMN casque TEXT',
   'ALTER TABLE sessions ADD COLUMN modele_casque TEXT',

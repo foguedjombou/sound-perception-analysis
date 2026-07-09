@@ -44,14 +44,15 @@ export async function POST(req: NextRequest) {
     {
       sql: `INSERT INTO sessions
               (id, participant, started_at, sound_ids,
-               sexe, experience_lauze, echantillons,
+               sexe, experience_lauze, experience_lauze_autre, echantillons,
                casque, modele_casque, volume_ecoute, environnement_sonore,
                expert_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       args: [
         id, participant, now, JSON.stringify(drawn.map(s => s.filename)),
         body.sexe ?? null,
         body.experience_lauze ?? null,
+        body.experience_lauze_autre ?? null,
         body.echantillons ?? null,
         body.casque ?? null,
         body.modele_casque ?? null,

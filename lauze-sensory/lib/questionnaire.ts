@@ -9,12 +9,12 @@ export const SLIDER_KEYS = [
   'qualite_globale',
   // Page 2 – Partie 3 : descripteurs psychoacoustiques du son (absolus)
   'son_sonie', 'son_hauteur', 'son_rugosite', 'son_force_fluctuation',
-  'son_acuite', 'son_tonalite', 'son_asperite', 'son_brillance',
+  'son_acuite', 'son_tonalite', 'son_brillance',
   // Page 3 – Partie 1 : qualification de la lauze (ensemble)
   'lauze_qualite', 'lauze_saine', 'lauze_coherence', 'lauze_homogeneite', 'lauze_confiance',
   // Page 3 – Partie 3 : variation psychoacoustique (constant ↔ variable)
   'var_sonie', 'var_hauteur', 'var_rugosite', 'var_force_fluctuation',
-  'var_acuite', 'var_tonalite', 'var_asperite', 'var_brillance',
+  'var_acuite', 'var_tonalite', 'var_brillance',
   // Page 4 – Partie 2a : hypothèse sur la qualité de la pierre
   'fissure', 'alteration', 'heterogeneite', 'texture', 'fragilite', 'adaptation_toiture',
   // Niveau de certitude
@@ -24,7 +24,7 @@ export const SLIDER_KEYS = [
 // Zones de texte libre.
 export const TEXT_KEYS = [
   // Page 2 – Partie 1 : impression globale libre
-  'autres_mots', 'association', 'indices_jugement',
+  'autres_mots',
   'lauze_son_representatif',
   'ens_description', 'ens_ressemblance', 'ens_sort_du_lot',
   'ens_association', 'ens_indices', 'ens_mots_zones',

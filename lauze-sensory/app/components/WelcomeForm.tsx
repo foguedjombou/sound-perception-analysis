@@ -12,14 +12,9 @@ type RadioField = {
 
 const RADIO_FIELDS: RadioField[] = [
   {
-    label: 'Sexe',
-    field: 'sexe',
-    options: ['Femme', 'Homme', 'Autre', 'Ne souhaite pas répondre'],
-  },
-  {
     label: 'Expérience de la lauze',
     field: 'experience_lauze',
-    options: ['Aucune', 'Occasionnelle', 'Régulière', 'Professionnelle'],
+    options: ['Constructeur', 'Carriériste', 'Architecte', 'Utilisant de la lauze', 'Non expert', 'Autre'],
   },
   {
     label: 'Casque utilisé',
@@ -38,7 +33,7 @@ const RADIO_FIELDS: RadioField[] = [
   },
 ];
 
-const REQUIRED_FIELDS = ['sexe', 'experience_lauze', 'casque', 'volume_ecoute', 'environnement_sonore'];
+const REQUIRED_FIELDS = ['experience_lauze', 'casque', 'environnement_sonore'];
 
 export default function WelcomeForm() {
   const [expertId, setExpertId] = useState<number | null>(null);
@@ -46,6 +41,7 @@ export default function WelcomeForm() {
   const [echantillons, setEchantillons] = useState('');
   const [modeleCasque, setModeleCasque] = useState('');
   const [radios, setRadios] = useState<Record<string, string>>({});
+  const [experienceLauzeAutre, setExperienceLauzeAutre] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const router = useRouter();
@@ -69,8 +65,9 @@ export default function WelcomeForm() {
         body: JSON.stringify({
           expert_id: expertId,
           participant: participant.trim(),
-          sexe: radios.sexe,
           experience_lauze: radios.experience_lauze,
+          experience_lauze_autre:
+            radios.experience_lauze === 'Autre' ? experienceLauzeAutre.trim() || null : null,
           echantillons: echantillons.trim() || null,
           casque: radios.casque,
           modele_casque: modeleCasque.trim() || null,
@@ -132,7 +129,7 @@ export default function WelcomeForm() {
           />
         </div>
 
-        {RADIO_FIELDS.slice(0, 2).map(rf => (
+        {RADIO_FIELDS.slice(0, 1).map(rf => (
           <div key={rf.field} className="field">
             <label>{rf.label}</label>
             <div className="radio-group">
@@ -147,6 +144,17 @@ export default function WelcomeForm() {
                 </button>
               ))}
             </div>
+            {rf.field === 'experience_lauze' && radios.experience_lauze === 'Autre' && (
+              <input
+                type="text"
+                className="name-input"
+                style={{ maxWidth: '100%', marginTop: '0.5rem' }}
+                value={experienceLauzeAutre}
+                onChange={e => setExperienceLauzeAutre(e.target.value)}
+                placeholder="Précisez votre expérience…"
+                autoComplete="off"
+              />
+            )}
           </div>
         ))}
       </div>
@@ -174,7 +182,7 @@ export default function WelcomeForm() {
           />
         </div>
 
-        {RADIO_FIELDS.slice(2, 3).map(rf => (
+        {RADIO_FIELDS.slice(1, 2).map(rf => (
           <div key={rf.field} className="field">
             <label>{rf.label}</label>
             <div className="radio-group">
@@ -209,9 +217,17 @@ export default function WelcomeForm() {
           />
         </div>
 
-        {RADIO_FIELDS.slice(3).map(rf => (
+        {RADIO_FIELDS.slice(2).map(rf => (
           <div key={rf.field} className="field">
-            <label>{rf.label}</label>
+            <label>
+              {rf.label}
+              {rf.field === 'volume_ecoute' && (
+                <>
+                  {' '}
+                  <span style={{ fontStyle: 'italic' }}>(facultatif)</span>
+                </>
+              )}
+            </label>
             <div className="radio-group">
               {rf.options.map(opt => (
                 <button

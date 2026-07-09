@@ -9,8 +9,8 @@ import { SLIDER_KEYS, TEXT_KEYS } from '@/lib/questionnaire';
 // ── Définition des questions (fidèle au document Word) ───────────────────────
 
 const WORDS = [
-  'clair', 'sourd', 'métallique', 'cassé', 'plein', 'sec',
-  'vibrant', 'terne', 'franc', 'fêlé', 'cristallin', 'mat',
+  'clair', 'sourd', 'métallique', 'plein', 'sec',
+  'vibrant', 'terne', 'franc', 'cristallin', 'mat',
 ] as const;
 
 // Page 2 – Partie 2
@@ -27,7 +27,6 @@ const SON_PSY = [
   { key: 'son_force_fluctuation', label: 'Force de fluctuation', desc: 'Variations lentes.', left: 'Aucune fluctuation', right: 'Fortes fluctuations' },
   { key: 'son_acuite', label: 'Acuité', desc: 'Son plus ou moins aigu.', left: 'Faible acuité', right: 'Forte acuité' },
   { key: 'son_tonalite', label: 'Tonalité', desc: 'Présence d\'une composante tonale.', left: 'Non tonal (bruité)', right: 'Très tonal' },
-  { key: 'son_asperite', label: 'Aspérité', desc: 'Sensation de rugosité.', left: 'Aucune aspérité', right: 'Forte aspérité' },
   { key: 'son_brillance', label: 'Brillance', desc: 'Présence de sons aigus qui donnent de l\'éclat ; un son mat semble éteint.', left: 'Très mat', right: 'Très brillant' },
 ] as const;
 
@@ -61,13 +60,12 @@ const VAR_PSY = [
   { key: 'var_force_fluctuation', label: 'Force de fluctuation' },
   { key: 'var_acuite', label: 'Acuité' },
   { key: 'var_tonalite', label: 'Tonalité' },
-  { key: 'var_asperite', label: 'Aspérité' },
   { key: 'var_brillance', label: 'Brillance' },
 ] as const;
 const VAR_TEXT = [
-  { key: 'var_diff_max', label: 'Sur quel attribut les sons de cette lauze diffèrent-ils le plus nettement ? (un des 8)' },
-  { key: 'var_diff_min', label: 'Sur quel attribut sont-ils au contraire les plus semblables ? (un des 8)' },
-  { key: 'var_revelateur', label: 'Quel attribut vous semble le plus révélateur d\'un défaut sur cette lauze ? (un des 8)' },
+  { key: 'var_diff_max', label: 'Sur quels attributs les sons de cette lauze diffèrent-ils le plus nettement ? (un des 7)' },
+  { key: 'var_diff_min', label: 'Sur quels attributs sont-ils au contraire les plus semblables ? (un des 7)' },
+  { key: 'var_revelateur', label: 'Quel attribut vous semble le plus révélateur d\'un défaut sur cette lauze ? (un des 7)' },
   { key: 'var_pourquoi', label: 'Pourquoi ?' },
 ] as const;
 
@@ -124,32 +122,9 @@ interface Props {
 
 // ── Composant ────────────────────────────────────────────────────────────────
 
-function ReplayBtn({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      style={{
-        fontSize: '0.75rem',
-        padding: '0.2rem 0.6rem',
-        border: '1px solid var(--border)',
-        borderRadius: '4px',
-        background: 'transparent',
-        color: 'var(--label)',
-        cursor: 'pointer',
-        marginLeft: '0.75rem',
-        verticalAlign: 'middle',
-      }}
-    >
-      ▶ Réécouter
-    </button>
-  );
-}
-
 export default function EvalForm({ sessionId, soundIdx, total, initial }: Props) {
   const router = useRouter();
   const audioRef = useRef<AudioPlayerHandle>(null);
-  const replay = useCallback(() => audioRef.current?.replay(), []);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playCountRef = useRef(initial.play_count);
 
@@ -288,41 +263,18 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
       {/* ══ Reconnaissance du son ══════════════════════════════════════════════ */}
       {/* Impression globale libre */}
       <div className="form-section-header">
-<<<<<<< Updated upstream
         <h2>Impression globale libre</h2>
         <p className="section-sub">Tous les champs sont facultatifs.</p>
       </div>
 
       <div className="field">
-        <label htmlFor="autres_mots">Autres mots</label>
+        <label htmlFor="autres_mots">Comment définiriez-vous ce son avec vos mots ?</label>
         <textarea
           id="autres_mots"
           rows={2}
           value={texts.autres_mots ?? ''}
           onChange={e => setText('autres_mots', e.target.value)}
           placeholder="Mots supplémentaires…"
-        />
-      </div>
-
-      <div className="field">
-        <label htmlFor="association">En un mot ou deux, à quoi ce son vous fait-il penser ?</label>
-        <textarea
-          id="association"
-          rows={2}
-          value={texts.association ?? ''}
-          onChange={e => setText('association', e.target.value)}
-          placeholder="Association libre…"
-        />
-      </div>
-
-      <div className="field">
-        <label htmlFor="indices_jugement">Quels indices vous ont permis de juger la qualité de la pierre ?</label>
-        <textarea
-          id="indices_jugement"
-          rows={2}
-          value={texts.indices_jugement ?? ''}
-          onChange={e => setText('indices_jugement', e.target.value)}
-          placeholder="Indices perçus…"
         />
       </div>
 
@@ -342,36 +294,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
           touched={sliders[QUALITE_SON.key].touched}
           onChange={v => setSlider(QUALITE_SON.key, v)}
         />
-=======
-        <h2>Partie 1 – Impression globale <ReplayBtn onClick={replay} /></h2>
-        <p className="section-sub">Positionnez-vous sur chaque échelle de 1 à 5.</p>
-      </div>
-
-      <div className="descriptors-block">
-        <div className="descriptors-header">
-          <span></span>
-          <span className="center-label">← 1 ——— 3 ——— 5 →</span>
-          <span></span>
-          <span></span>
-        </div>
-        {P1_DESCRIPTORS.map(d => (
-          <SliderDescriptor
-            key={d.key}
-            label={d.label}
-            leftLabel={d.left}
-            rightLabel={d.right}
-            value={p1[d.key].value}
-            touched={p1[d.key].touched}
-            onChange={v => onP1Change(d.key, v)}
-          />
-        ))}
-      </div>
-
-      {/* ── Partie 2 ──────────────────────────────────────────────────────── */}
-      <div className="form-section-header">
-        <h2>Partie 2 – Descripteurs libres <ReplayBtn onClick={replay} /></h2>
-        <p className="section-sub">Tous les champs sont facultatifs.</p>
->>>>>>> Stashed changes
       </div>
 
       <div className="field">
@@ -392,11 +314,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* Partie B – Descripteurs psychoacoustiques du son */}
       <div className="form-section-header">
-<<<<<<< Updated upstream
         <h2>Descripteurs psychoacoustiques du son</h2>
-=======
-        <h2>Partie 3 – Descripteurs psychoacoustiques <ReplayBtn onClick={replay} /></h2>
->>>>>>> Stashed changes
         <p className="section-sub">
           Pour chaque caractéristique, une brève définition est donnée. Positionnez-vous de 1 à 5.
         </p>
@@ -419,7 +337,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* ══ Qualification de la lauze (ensemble de ses sons) ═══════════════════ */}
       <div className="form-section-header">
-<<<<<<< Updated upstream
         <h2>Qualification de la lauze</h2>
         <p className="section-sub">
           Jugement d&apos;après l&apos;ensemble des sons de cette lauze.
@@ -491,10 +408,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         <p className="section-sub">
           Pour chaque attribut, les sons de cette lauze restent-ils constants ou varient-ils d&apos;un son à l&apos;autre ?
         </p>
-=======
-        <h2>Partie 4 – Hypothèses sur la pierre <ReplayBtn onClick={replay} /></h2>
-        <p className="section-sub">Selon vous, d'après le son, cette pierre est :</p>
->>>>>>> Stashed changes
       </div>
 
       <div className="descriptors-block">
@@ -646,7 +559,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
       {/* Diagnostic (experts uniquement) */}
       <div className="form-section-header">
-<<<<<<< Updated upstream
         <h2>
           Diagnostic{' '}
           <span style={{ fontSize: '0.85rem', color: 'var(--label)', fontFamily: 'var(--font-sans)' }}>
@@ -656,32 +568,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         <p className="section-sub">
           En synthèse : quelle est votre conclusion sur ce que révèle le son ?
         </p>
-=======
-        <h2>Partie 5 – Niveau de certitude <ReplayBtn onClick={replay} /></h2>
-      </div>
-
-      <div className="descriptors-block">
-        <div className="descriptors-header">
-          <span></span>
-          <span className="center-label">← 1 ——— 3 ——— 5 →</span>
-          <span></span>
-          <span></span>
-        </div>
-        <SliderDescriptor
-          label="Je suis certain de mon jugement"
-          leftLabel="Pas du tout"
-          rightLabel="Tout à fait"
-          value={certitude.value}
-          touched={certitude.touched}
-          onChange={onCertitudeChange}
-        />
-      </div>
-
-      {/* ── Partie 6 ──────────────────────────────────────────────────────── */}
-      <div className="form-section-header">
-        <h2>Partie 6 – Diagnostic final <span style={{ fontSize: '0.85rem', color: 'var(--label)', fontFamily: 'var(--font-sans)' }}>(experts uniquement)</span> <ReplayBtn onClick={replay} /></h2>
-        <p className="section-sub">En synthèse, quelle est votre conclusion sur ce que révèle le son ?</p>
->>>>>>> Stashed changes
       </div>
 
       <div className="field">
