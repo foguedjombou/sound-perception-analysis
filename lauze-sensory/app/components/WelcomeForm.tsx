@@ -12,7 +12,7 @@ type RadioField = {
 
 const RADIO_FIELDS: RadioField[] = [
   {
-    label: 'Expérience de la lauze',
+    label: 'Expérience de la lauze test',
     field: 'experience_lauze',
     options: ['Constructeur', 'Carriériste', 'Architecte', 'Utilisant de la lauze', 'Non expert', 'Autre'],
   },
