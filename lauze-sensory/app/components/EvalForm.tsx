@@ -4,31 +4,11 @@ import { useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import AudioPlayer, { type AudioPlayerHandle } from './AudioPlayer';
 import SliderDescriptor from './SliderDescriptor';
-import { SLIDER_KEYS, TEXT_KEYS } from '@/lib/questionnaire';
+import { LAUZE_SLIDER_KEYS, LAUZE_TEXT_KEYS } from '@/lib/questionnaire';
 
 // ── Définition des questions (fidèle au document Word) ───────────────────────
-
-const WORDS = [
-  'clair', 'sourd', 'métallique', 'plein', 'sec',
-  'vibrant', 'terne', 'franc', 'cristallin', 'mat',
-] as const;
-
-// Page 2 – Partie 2
-const QUALITE_SON = {
-  key: 'qualite_globale', label: 'Qualité globale du son',
-  left: 'Très mauvais', right: 'Excellent',
-} as const;
-
-// Page 2 – Partie 3 : descripteurs psychoacoustiques du son
-const SON_PSY = [
-  { key: 'son_sonie', label: 'Sonie', desc: 'Intensité perçue.', left: 'Très faible', right: 'Très forte' },
-  { key: 'son_hauteur', label: 'Hauteur', desc: 'Grave vers aigu.', left: 'Très grave', right: 'Très aigu' },
-  { key: 'son_rugosite', label: 'Rugosité', desc: 'Fluctuations rapides.', left: 'Très lisse', right: 'Très rugueux' },
-  { key: 'son_force_fluctuation', label: 'Force de fluctuation', desc: 'Variations lentes.', left: 'Aucune fluctuation', right: 'Fortes fluctuations' },
-  { key: 'son_acuite', label: 'Acuité', desc: 'Son plus ou moins aigu.', left: 'Faible acuité', right: 'Forte acuité' },
-  { key: 'son_tonalite', label: 'Tonalité', desc: 'Présence d\'une composante tonale.', left: 'Non tonal (bruité)', right: 'Très tonal' },
-  { key: 'son_brillance', label: 'Brillance', desc: 'Présence de sons aigus qui donnent de l\'éclat ; un son mat semble éteint.', left: 'Très mat', right: 'Très brillant' },
-] as const;
+// La Page 2 (impression et qualification du son individuel) vit désormais sur
+// sa propre page (Page2Form) : ce composant couvre les pages 3-4.
 
 // Page 3 – Partie 1 : qualification de la lauze (ensemble de ses sons)
 const LAUZE_SLIDERS = [
@@ -106,7 +86,6 @@ interface Initial {
   filename: string;
   sliders: Record<string, SliderState>;
   texts: Record<string, string>;
-  mots: string[];
   diagnostic: string[];
   forme_lauze: string;
   epaisseur: string;
@@ -130,7 +109,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
   const [sliders, setSliders] = useState<Record<string, SliderState>>(initial.sliders);
   const [texts, setTexts] = useState<Record<string, string>>(initial.texts);
-  const [mots, setMots] = useState<string[]>(initial.mots);
   const [diagnostic, setDiagnostic] = useState<string[]>(initial.diagnostic);
   const [formeLauze, setFormeLauze] = useState(initial.forme_lauze);
   const [epaisseur, setEpaisseur] = useState(initial.epaisseur);
@@ -140,7 +118,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
   // Refs pour capturer l'état le plus récent lors des sauvegardes différées.
   const slidersRef = useRef(sliders); slidersRef.current = sliders;
   const textsRef = useRef(texts); textsRef.current = texts;
-  const motsRef = useRef(mots); motsRef.current = mots;
   const diagnosticRef = useRef(diagnostic); diagnosticRef.current = diagnostic;
   const formeRef = useRef(formeLauze); formeRef.current = formeLauze;
   const epaisseurRef = useRef(epaisseur); epaisseurRef.current = epaisseur;
@@ -149,25 +126,24 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
   const buildPayload = useCallback(() => {
     const payload: Record<string, unknown> = {
       play_count: playCountRef.current,
-      mots: JSON.stringify(motsRef.current),
       diagnostic: JSON.stringify(diagnosticRef.current),
       forme_lauze: formeRef.current,
       epaisseur: epaisseurRef.current,
       nature_geologique: natureRef.current,
     };
-    for (const k of SLIDER_KEYS) {
+    for (const k of LAUZE_SLIDER_KEYS) {
       const s = slidersRef.current[k];
       payload[k] = s.value;
       payload[`${k}_t`] = s.touched ? 1 : 0;
     }
-    for (const k of TEXT_KEYS) {
+    for (const k of LAUZE_TEXT_KEYS) {
       payload[k] = textsRef.current[k] ?? '';
     }
     return payload;
   }, []);
 
   const doSave = useCallback(() => {
-    fetch(`/api/session/${sessionId}/phase1/${soundIdx}`, {
+    fetch(`/api/session/${sessionId}/sound/${soundIdx}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(buildPayload()),
@@ -189,10 +165,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
     setTexts(prev => ({ ...prev, [key]: v }));
     scheduleSave();
   };
-  const toggleMot = (mot: string) => {
-    setMots(prev => (prev.includes(mot) ? prev.filter(m => m !== mot) : [...prev, mot]));
-    scheduleSave();
-  };
   const toggleDiagnostic = (item: string) => {
     setDiagnostic(prev => (prev.includes(item) ? prev.filter(d => d !== item) : [...prev, item]));
     scheduleSave();
@@ -204,11 +176,11 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
   // ── Validation ──────────────────────────────────────────────────────────────
 
-  const allSlidersTouched = SLIDER_KEYS.every(k => sliders[k]?.touched);
+  const allSlidersTouched = LAUZE_SLIDER_KEYS.every(k => sliders[k]?.touched);
   const identificationComplete = !!formeLauze && !!epaisseur && !!natureGeologique;
   const canContinue = allSlidersTouched && identificationComplete;
 
-  const touchedCount = SLIDER_KEYS.filter(k => sliders[k]?.touched).length;
+  const touchedCount = LAUZE_SLIDER_KEYS.filter(k => sliders[k]?.touched).length;
 
   // ── Navigation ──────────────────────────────────────────────────────────────
 
@@ -216,7 +188,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
     if (!canContinue) return;
     setSaving(true);
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    await fetch(`/api/session/${sessionId}/phase1/${soundIdx}`, {
+    await fetch(`/api/session/${sessionId}/sound/${soundIdx}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(buildPayload()),
@@ -259,81 +231,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         label={`Son ${sonLabel}`}
         fixed
       />
-
-      {/* ══ Reconnaissance du son ══════════════════════════════════════════════ */}
-      {/* Impression globale libre */}
-      <div className="form-section-header">
-        <h2>Impression globale libre</h2>
-        <p className="section-sub">Tous les champs sont facultatifs.</p>
-      </div>
-
-      <div className="field">
-        <label htmlFor="autres_mots">Comment définiriez-vous ce son avec vos mots ?</label>
-        <textarea
-          id="autres_mots"
-          rows={2}
-          value={texts.autres_mots ?? ''}
-          onChange={e => setText('autres_mots', e.target.value)}
-          placeholder="Mots supplémentaires…"
-        />
-      </div>
-
-      {/* Qualification du son */}
-      <div className="form-section-header">
-        <h2>Qualification du son</h2>
-        <p className="section-sub">Après avoir entendu le son, positionnez-vous de 1 à 5.</p>
-      </div>
-
-      <div className="descriptors-block">
-        {scaleHeader}
-        <SliderDescriptor
-          label={QUALITE_SON.label}
-          leftLabel={QUALITE_SON.left}
-          rightLabel={QUALITE_SON.right}
-          value={sliders[QUALITE_SON.key].value}
-          touched={sliders[QUALITE_SON.key].touched}
-          onChange={v => setSlider(QUALITE_SON.key, v)}
-        />
-      </div>
-
-      <div className="field">
-        <label>Entourez les mots qui correspondent le mieux à ce son (plusieurs possibles)</label>
-        <div className="checkbox-grid">
-          {WORDS.map(mot => (
-            <button
-              key={mot}
-              type="button"
-              className={`checkbox-item${mots.includes(mot) ? ' checked' : ''}`}
-              onClick={() => toggleMot(mot)}
-            >
-              {mot}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Partie B – Descripteurs psychoacoustiques du son */}
-      <div className="form-section-header">
-        <h2>Descripteurs psychoacoustiques du son</h2>
-        <p className="section-sub">
-          Pour chaque caractéristique, une brève définition est donnée. Positionnez-vous de 1 à 5.
-        </p>
-      </div>
-
-      <div className="descriptors-block">
-        {SON_PSY.map(d => (
-          <SliderDescriptor
-            key={d.key}
-            label={d.label}
-            description={d.desc}
-            leftLabel={d.left}
-            rightLabel={d.right}
-            value={sliders[d.key].value}
-            touched={sliders[d.key].touched}
-            onChange={v => setSlider(d.key, v)}
-          />
-        ))}
-      </div>
 
       {/* ══ Qualification de la lauze (ensemble de ses sons) ═══════════════════ */}
       <div className="form-section-header">
@@ -615,7 +512,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
       {/* ── Validation & navigation ─────────────────────────────────────────── */}
       {!canContinue && (
         <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '0.5rem' }}>
-          Curseurs renseignés : {touchedCount} / {SLIDER_KEYS.length} — positionnez tous les curseurs
+          Curseurs renseignés : {touchedCount} / {LAUZE_SLIDER_KEYS.length} — positionnez tous les curseurs
           {!identificationComplete && ' et renseignez la forme, l\'épaisseur et la nature géologique'} pour continuer.
         </p>
       )}

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { query } from '@/lib/db';
 import EvalForm from '@/app/components/EvalForm';
-import { SLIDER_KEYS, TEXT_KEYS } from '@/lib/questionnaire';
+import { SLIDER_KEYS, TEXT_KEYS, PAGE2_SOUND_COUNT } from '@/lib/questionnaire';
 
 export default async function Phase1Page({
   params,
@@ -10,7 +10,9 @@ export default async function Phase1Page({
 }) {
   const { id, idx: idxStr } = await params;
   const soundIdx = parseInt(idxStr, 10);
-  if (isNaN(soundIdx) || soundIdx < 0) notFound();
+  // Les index 0..PAGE2_SOUND_COUNT-1 appartiennent à la Page 2 : cette page
+  // (Page 3) ne sert que la suite.
+  if (isNaN(soundIdx) || soundIdx < PAGE2_SOUND_COUNT) notFound();
 
   const sessionRow = await query('SELECT sound_ids FROM sessions WHERE id = ?', [id]);
   const sessionData = sessionRow.rows[0] as unknown as { sound_ids: string } | undefined;
@@ -48,7 +50,6 @@ export default async function Phase1Page({
     filename: s('filename'),
     sliders,
     texts,
-    mots: arr('mots'),
     diagnostic: arr('diagnostic'),
     forme_lauze: s('forme_lauze'),
     epaisseur: s('epaisseur'),

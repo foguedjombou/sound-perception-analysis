@@ -1,5 +1,5 @@
 {
-  "_comment": "Chaque expert = un parcours d'écoute. Le champ 'sounds' liste les fichiers .wav (présents dans public/sounds/) qui seront chargés, DANS CET ORDRE, pour cet expert. Modifiez librement cette liste pour attribuer d'autres sons. Les noms doivent correspondre exactement aux fichiers de public/sounds/.",
+  "_comment": "Chaque expert = un parcours d'écoute. Le champ 'sounds' liste les fichiers .wav (présents dans public/sounds/) qui seront chargés, DANS CET ORDRE, pour cet expert. Les 3 premiers sons servent la Page 2 (impression du son), les 3 suivants servent la Page 3 (qualification de la lauze) : gardez toujours 6 entrées, 3+3. Modifiez librement cette liste pour attribuer d'autres sons. Les noms doivent correspondre exactement aux fichiers de public/sounds/.",
   "experts": [
     {
       "id": 1,
@@ -7,7 +7,10 @@
       "sounds": [
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze5.wav",
-        "Questionnaire_Lauze7.wav"
+        "Questionnaire_Lauze7.wav",
+        "Questionnaire_Lauze2.wav",
+        "Questionnaire_Lauze6.wav",
+        "Questionnaire_Lauze9.wav"
       ]
     },
     {
@@ -16,7 +19,10 @@
       "sounds": [
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze8.wav"
+        "Questionnaire_Lauze8.wav",
+        "Questionnaire_Lauze1.wav",
+        "Questionnaire_Lauze3.wav",
+        "Questionnaire_Lauze9.wav"
       ]
     },
     {
@@ -25,7 +31,10 @@
       "sounds": [
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze3.wav",
-        "Questionnaire_Lauze7.wav"
+        "Questionnaire_Lauze7.wav",
+        "Questionnaire_Lauze4.wav",
+        "Questionnaire_Lauze5.wav",
+        "Questionnaire_Lauze9.wav"
       ]
     },
     {
@@ -34,7 +43,10 @@
       "sounds": [
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze4.wav",
-        "Questionnaire_Lauze8.wav"
+        "Questionnaire_Lauze8.wav",
+        "Questionnaire_Lauze3.wav",
+        "Questionnaire_Lauze6.wav",
+        "Questionnaire_Lauze7.wav"
       ]
     },
     {
@@ -43,7 +55,10 @@
       "sounds": [
         "Questionnaire_Lauze3.wav",
         "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze9.wav"
+        "Questionnaire_Lauze9.wav",
+        "Questionnaire_Lauze1.wav",
+        "Questionnaire_Lauze4.wav",
+        "Questionnaire_Lauze8.wav"
       ]
     },
     {
@@ -52,7 +67,10 @@
       "sounds": [
         "Questionnaire_Lauze4.wav",
         "Questionnaire_Lauze5.wav",
-        "Questionnaire_Lauze9.wav"
+        "Questionnaire_Lauze9.wav",
+        "Questionnaire_Lauze2.wav",
+        "Questionnaire_Lauze3.wav",
+        "Questionnaire_Lauze8.wav"
       ]
     }
   ]
