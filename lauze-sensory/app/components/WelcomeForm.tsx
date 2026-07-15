@@ -91,9 +91,9 @@ export default function WelcomeForm() {
     <div>
       {/* Sélection de l'expert */}
       <div className="form-section">
-        <h2 className="form-section-title">Identification</h2>
+        <h2 className="form-section-title">Expérimentations</h2>
         <div className="field">
-          <label>Qui êtes-vous ?</label>
+          <label>Quelle expérimentation souhaitez-vous faire?</label>
           <div className="radio-group">
             {EXPERTS.map(e => (
               <button
