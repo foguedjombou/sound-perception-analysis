@@ -80,7 +80,7 @@ export default function WelcomeForm() {
         throw new Error(d.error || 'Erreur serveur');
       }
       const { id } = await res.json();
-      router.push(`/session/${id}/phase2/0`);
+      router.push(`/session/${id}/intro`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur inconnue');
       setLoading(false);
