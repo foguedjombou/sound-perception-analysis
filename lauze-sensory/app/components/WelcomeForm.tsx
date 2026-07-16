@@ -12,7 +12,7 @@ type RadioField = {
 
 const RADIO_FIELDS: RadioField[] = [
   {
-    label: 'Dans quelle catégorie vous situez-vous concernant la lauze ?',
+    label: 'Dans quelle catégorie vous situez-vous concernant l\'usage de la lauze ?',
     field: 'experience_lauze',
     options: ['Artisan', 'Carrier', 'Architecte', 'Non expert', 'Autre'],
   },
