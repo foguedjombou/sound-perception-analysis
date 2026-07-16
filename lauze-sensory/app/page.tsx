@@ -1,5 +1,7 @@
 import WelcomeForm from './components/WelcomeForm';
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   return (
     <main className="container">
