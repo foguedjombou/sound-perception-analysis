@@ -177,7 +177,7 @@ export default function Page2Form({ sessionId, soundIdx, total, initial }: Props
       {/* Impression globale libre */}
       <div className="form-section-header">
         <h2>Impression globale libre</h2>
-        <p className="section-sub">Tous les champs sont facultatifs.</p>
+        <p className="section-sub">Tous les champs sont obligatoires.</p>
       </div>
 
       <div className="field">
@@ -210,7 +210,7 @@ export default function Page2Form({ sessionId, soundIdx, total, initial }: Props
       </div>
 
       <div className="field">
-        <label>Entourez les mots qui correspondent le mieux à ce son (plusieurs possibles)</label>
+        <label>Cliquez sur les mots qui correspondent le mieux à ce son (plusieurs possibles)</label>
         <div className="checkbox-grid">
           {WORDS.map(mot => (
             <button
