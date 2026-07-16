@@ -5,10 +5,10 @@ export const dynamic = 'force-dynamic';
 export default function Home() {
   return (
     <main className="container">
-      <h1> Expérience N°1: Évaluation sensorielle des lauzes</h1>
+      <h1> Évaluation sensorielle des lauzes</h1>
       <div className="welcome-intro">
         <p>
-          Vous allez écouter <strong>6 sons</strong> de lauzes frappées au marteau
+          Vous allez écouter <strong> des sons</strong> de lauzes frappées au marteau
           et compléter un questionnaire d'évaluation psychoacoustique pour chacun.
         </p>
         <p>
@@ -17,7 +17,7 @@ export default function Home() {
           À la fin, une comparaison entre les sons vous sera demandée.
         </p>
         <p>
-          Durée estimée : 20 à 30 minutes. Vous pouvez réécouter chaque son
+          Durée maximum estimée : 20 à 30 minutes. Vous pouvez réécouter chaque son
           autant de fois que vous le souhaitez.
           <strong> L'utilisation d'un casque est recommandée.</strong>
         </p>
