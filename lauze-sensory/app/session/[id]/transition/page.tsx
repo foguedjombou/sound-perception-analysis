@@ -14,7 +14,7 @@ export default async function TransitionPage({
 
   return (
     <main className="container">
-      <h1>Expérimentation N°1: Qualification des Lauzes</h1>
+      <h1>Expérimentation N°2: qualification des Lauzes</h1>
       <div className="welcome-intro">
         <p>
           Vous allez maintenant écouter une nouvelle série de sons provenant
