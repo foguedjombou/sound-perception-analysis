@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 export default function Home() {
   return (
     <main className="container">
-      <h1>Évaluation sensorielle des lauzes</h1>
+      <h1> Expérience N°1: Évaluation sensorielle des lauzes</h1>
       <div className="welcome-intro">
         <p>
           Vous allez écouter <strong>6 sons</strong> de lauzes frappées au marteau
