@@ -346,7 +346,9 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         <h2>Identification de la forme et de la nature géologique</h2>
       </div>
 
+      
       <div className="field">
+       {/*
         <label>Forme de la lauze</label>
         <div className="radio-group">
           {FORME_OPTIONS.map(opt => (
@@ -359,6 +361,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
               {opt}
             </button>
           ))}
+          */}
         </div>
         {formeLauze === 'Autre' && (
           <input
@@ -451,7 +454,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
         ))}
       </div>
 
-      {/* Diagnostic (experts uniquement) */}
+      {/* Diagnostic (experts uniquement) 
       <div className="form-section-header">
         <h2>
           Diagnostic{' '}
@@ -492,7 +495,7 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
           placeholder="Remarques libres…"
         />
       </div>
-
+      */}
       {/* Niveau de certitude */}
       <div className="descriptors-block" style={{ marginTop: '1.5rem' }}>
         {scaleHeader}
