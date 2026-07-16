@@ -3,7 +3,7 @@
   "experts": [
     {
       "id": 1,
-      "name": "Expert 1",
+      "name": "Questionnaire 1",
       "sounds": [
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze5.wav",
@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "name": "Expert 2",
+      "name": "Questionnaire 2",
       "sounds": [
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze6.wav",
@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "name": "Expert 3",
+      "name": "Questionnaire 3",
       "sounds": [
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze3.wav",
@@ -39,7 +39,7 @@
     },
     {
       "id": 4,
-      "name": "Expert 4",
+      "name": "Questionnaire 4",
       "sounds": [
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze4.wav",
@@ -51,7 +51,7 @@
     },
     {
       "id": 5,
-      "name": "Expert 5",
+      "name": "Questionnaire 5",
       "sounds": [
         "Questionnaire_Lauze3.wav",
         "Questionnaire_Lauze6.wav",
@@ -63,7 +63,7 @@
     },
     {
       "id": 6,
-      "name": "Expert 6",
+      "name": "Questionnaire 6",
       "sounds": [
         "Questionnaire_Lauze4.wav",
         "Questionnaire_Lauze5.wav",
