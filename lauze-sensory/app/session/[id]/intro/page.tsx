@@ -13,7 +13,7 @@ export default async function IntroPage({
 
   return (
     <main className="container">
-      <h1>Qualification du son</h1>
+      <h1>Expérience N°1: qualification du son</h1>
       <div className="welcome-intro">
         <p>
           Vous allez écouter une première série de sons, un par un. Pour
