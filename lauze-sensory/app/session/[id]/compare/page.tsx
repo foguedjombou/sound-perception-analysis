@@ -35,6 +35,7 @@ export default async function ComparePage({
       <ComparisonForm
         sessionId={id}
         labels={labels}
+        sounds={soundIds}
         initialMeilleure={existing?.meilleure ?? null}
         initialMoinsBonne={existing?.moins_bonne ?? null}
       />

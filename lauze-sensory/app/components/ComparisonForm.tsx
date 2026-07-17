@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import AudioPlayer from './AudioPlayer';
 
 interface Props {
   sessionId: string;
   labels: string[];
+  sounds: string[];
   initialMeilleure: string | null;
   initialMoinsBonne: string | null;
 }
@@ -13,6 +15,7 @@ interface Props {
 export default function ComparisonForm({
   sessionId,
   labels,
+  sounds,
   initialMeilleure,
   initialMoinsBonne,
 }: Props) {
@@ -53,6 +56,21 @@ export default function ComparisonForm({
         Ici, « meilleur » = le son évoquant la pierre de meilleure qualité
         (la plus saine, homogène et résistante) ; « pire » = l&apos;inverse.
       </p>
+
+      {/* Réécoute des sons */}
+      <div className="field">
+        <label>Réécoutez les sons</label>
+        <div className="sound-preview-grid">
+          {sounds.map((filename, i) => (
+            <AudioPlayer
+              key={filename + i}
+              src={`/sounds/${encodeURIComponent(filename)}`}
+              onPlayCountChange={() => {}}
+              label={`Son ${labels[i]}`}
+            />
+          ))}
+        </div>
+      </div>
 
       {/* Meilleure */}
       <div className="field">

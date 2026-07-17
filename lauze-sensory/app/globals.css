@@ -421,6 +421,18 @@ input[type="text"].name-input:focus { border-color: var(--text); }
   font-style: italic;
 }
 
+/* Sound preview grid (compare page) */
+.sound-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.75rem;
+}
+.sound-preview-grid .audio-player {
+  margin-bottom: 0;
+}
+
 /* Radio buttons */
 .radio-group {
   display: flex;

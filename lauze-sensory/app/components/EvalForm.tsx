@@ -74,6 +74,17 @@ const CERTITUDE = {
 
 const SCALE_LEGEND = '← 1 ——— 3 ——— 5 →';
 
+// Curseurs effectivement affichés sur cette page (sous-ensemble de
+// LAUZE_SLIDER_KEYS : 'alteration' et 'texture' font partie du schéma mais ne
+// sont plus rendus depuis le retrait de 2 items de HYP — ne pas les exiger).
+const REQUIRED_SLIDER_KEYS = [
+  ...LAUZE_SLIDERS.map(d => d.key),
+  LAUZE_CONFIANCE.key,
+  ...VAR_PSY.map(d => d.key),
+  ...HYP.map(d => d.key),
+  CERTITUDE.key,
+] as const;
+
 // ── Types ────────────────────────────────────────────────────────────────────
 
 type SliderState = { value: number; touched: boolean };
@@ -173,11 +184,11 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
 
   // ── Validation ──────────────────────────────────────────────────────────────
 
-  const allSlidersTouched = LAUZE_SLIDER_KEYS.every(k => sliders[k]?.touched);
-  const identificationComplete = !!formeLauze && !!epaisseur && !!natureGeologique;
+  const allSlidersTouched = REQUIRED_SLIDER_KEYS.every(k => sliders[k]?.touched);
+  const identificationComplete = !!epaisseur && !!natureGeologique;
   const canContinue = allSlidersTouched && identificationComplete;
 
-  const touchedCount = LAUZE_SLIDER_KEYS.filter(k => sliders[k]?.touched).length;
+  const touchedCount = REQUIRED_SLIDER_KEYS.filter(k => sliders[k]?.touched).length;
 
   // ── Navigation ──────────────────────────────────────────────────────────────
 
@@ -511,8 +522,8 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
       {/* ── Validation & navigation ─────────────────────────────────────────── */}
       {!canContinue && (
         <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '0.5rem' }}>
-          Curseurs renseignés : {touchedCount} / {LAUZE_SLIDER_KEYS.length} — positionnez tous les curseurs
-          {!identificationComplete && ' et renseignez la forme, l\'épaisseur et la nature géologique'} pour continuer.
+          Curseurs renseignés : {touchedCount} / {REQUIRED_SLIDER_KEYS.length} — positionnez tous les curseurs
+          {!identificationComplete && ' et renseignez l\'épaisseur et la nature géologique'} pour continuer.
         </p>
       )}
 
