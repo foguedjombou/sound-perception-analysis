@@ -54,12 +54,12 @@ const EPAISSEUR_OPTIONS = ['Fine', 'Moyenne', 'Épaisse'] as const;
 const NATURE_OPTIONS = ['Schiste', 'Ardoise', 'Calcaire', 'Grès', 'Gneiss', 'Autre / Ne sais pas'] as const;
 
 // Page 4 – Partie 2a : hypothèse sur la qualité de la pierre
-//const HYP = [
-//  { key: 'fissure', left: 'Très fissurée', right: 'Pas fissurée' },
-//  { key: 'heterogeneite', left: 'Très hétérogène', right: 'Très homogène' },
-//  { key: 'fragilite', left: 'Très fragile', right: 'Très résistante' },
-//  { key: 'adaptation_toiture', label: 'Adaptée pour une toiture', left: 'Pas du tout', right: 'Tout à fait' },
-//] as const;
+const HYP = [
+  { key: 'fissure', left: 'Très fissurée', right: 'Pas fissurée' },
+  { key: 'heterogeneite', left: 'Très hétérogène', right: 'Très homogène' },
+  { key: 'fragilite', left: 'Très fragile', right: 'Très résistante' },
+  { key: 'adaptation_toiture', label: 'Adaptée pour une toiture', left: 'Pas du tout', right: 'Tout à fait' },
+] as const;
 
 //const DIAGNOSTICS = [
 //  'Fissure interne', 'Fissure ouverte', 'Délamination',
@@ -67,12 +67,12 @@ const NATURE_OPTIONS = ['Schiste', 'Ardoise', 'Calcaire', 'Grès', 'Gneiss', 'Au
 //  'Pierre saine', 'Pierre altérée', 'Impossible à dire',
 //] as const;
 
-// const CERTITUDE = {
-//  key: 'certitude', label: 'Je suis certain de mon jugement',
-//  left: 'Pas du tout', right: 'Tout à fait',
-// } as const;
+const CERTITUDE = {
+  key: 'certitude', label: 'Je suis certain de mon jugement',
+  left: 'Pas du tout', right: 'Tout à fait',
+} as const;
 
-// const SCALE_LEGEND = '← 1 ——— 3 ——— 5 →';
+const SCALE_LEGEND = '← 1 ——— 3 ——— 5 →';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -362,7 +362,6 @@ export default function EvalForm({ sessionId, soundIdx, total, initial }: Props)
             </button>
           ))}
           */}
-        </div>
         {formeLauze === 'Autre' && (
           <input
             type="text"
