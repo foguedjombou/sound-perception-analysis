@@ -5,72 +5,72 @@
       "id": 1,
       "name": "Questionnaire 1",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze5.wav",
-        "Questionnaire_Lauze7.wav",
-        "Questionnaire_Lauze2.wav",
-        "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze9.wav"
+        "Questionnaire_Lauze7.wav"
       ]
     },
     {
       "id": 2,
       "name": "Questionnaire 2",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze8.wav",
-        "Questionnaire_Lauze1.wav",
-        "Questionnaire_Lauze3.wav",
-        "Questionnaire_Lauze9.wav"
+        "Questionnaire_Lauze8.wav"
       ]
     },
     {
       "id": 3,
       "name": "Questionnaire 3",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze1.wav",
         "Questionnaire_Lauze3.wav",
-        "Questionnaire_Lauze7.wav",
-        "Questionnaire_Lauze4.wav",
-        "Questionnaire_Lauze5.wav",
-        "Questionnaire_Lauze9.wav"
+        "Questionnaire_Lauze7.wav"
       ]
     },
     {
       "id": 4,
       "name": "Questionnaire 4",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze2.wav",
         "Questionnaire_Lauze4.wav",
-        "Questionnaire_Lauze8.wav",
-        "Questionnaire_Lauze3.wav",
-        "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze7.wav"
+        "Questionnaire_Lauze8.wav"
       ]
     },
     {
       "id": 5,
       "name": "Questionnaire 5",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze3.wav",
         "Questionnaire_Lauze6.wav",
-        "Questionnaire_Lauze9.wav",
-        "Questionnaire_Lauze1.wav",
-        "Questionnaire_Lauze4.wav",
-        "Questionnaire_Lauze8.wav"
+        "Questionnaire_Lauze9.wav"
       ]
     },
     {
       "id": 6,
       "name": "Questionnaire 6",
       "sounds": [
+        "Cluster1.wav",
+        "Cluster2.wav",
+        "Cluster3.wav",
         "Questionnaire_Lauze4.wav",
         "Questionnaire_Lauze5.wav",
-        "Questionnaire_Lauze9.wav",
-        "Questionnaire_Lauze2.wav",
-        "Questionnaire_Lauze3.wav",
-        "Questionnaire_Lauze8.wav"
+        "Questionnaire_Lauze9.wav"
       ]
     }
   ]
