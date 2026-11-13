@@ -173,24 +173,64 @@ const g = globalThis as unknown as { _lauze_db?: Client; _lauze_ready?: Promise<
 
 function getClient(): Client {
   if (!g._lauze_db) {
-    const dataDir = process.env.DATA_DIR || path.join(process.cwd(), 'data');
-    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
-    const dbPath = path.resolve(dataDir, 'lauze.db');
-    const url = pathToFileURL(dbPath).href;
-    g._lauze_db = createClient({ url });
+    const remoteUrl = process.env.TURSO_DATABASE_URL;
+    const authToken = process.env.TURSO_AUTH_TOKEN;
+
+    if (remoteUrl) {
+      if (!authToken) {
+        throw new Error('TURSO_AUTH_TOKEN is missing');
+      }
+
+      // Production : connexion à la base Turso
+      g._lauze_db = createClient({
+        url: remoteUrl,
+        authToken,
+      });
+    } else {
+      // Développement local : SQLite sur l'ordinateur
+      const dataDir =
+        process.env.DATA_DIR || path.join(process.cwd(), 'data');
+
+      if (!fs.existsSync(dataDir)) {
+        fs.mkdirSync(dataDir, { recursive: true });
+      }
+
+      const dbPath = path.resolve(dataDir, 'lauze.db');
+      const url = pathToFileURL(dbPath).href;
+
+      g._lauze_db = createClient({ url });
+    }
+
     const client = g._lauze_db;
+    const isRemote = Boolean(remoteUrl);
+
     g._lauze_ready = (async () => {
       for (const sql of SCHEMA) {
+        // WAL est réservé à la base SQLite locale
+        if (isRemote && sql === 'PRAGMA journal_mode=WAL') {
+          continue;
+        }
         await client.execute(sql);
       }
+
       for (const sql of SESSION_MIGRATIONS) {
-        try { await client.execute(sql); } catch { /* column already exists */ }
+        try {
+          await client.execute(sql);
+        } catch {
+          // Colonne déjà existante
+        }
       }
+
       for (const sql of SOUND_RESPONSE_MIGRATIONS) {
-        try { await client.execute(sql); } catch { /* column already exists */ }
+        try {
+          await client.execute(sql);
+        } catch {
+          // Colonne déjà existante
+        }
       }
     })();
   }
+
   return g._lauze_db;
 }
 
