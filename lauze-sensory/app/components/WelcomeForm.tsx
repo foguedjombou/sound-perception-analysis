@@ -4,6 +4,18 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { EXPERTS } from '@/lib/experts';
 
+function melanger<T>(tableau: T[]): T[] {
+  const resultat = [...tableau];
+
+  for (let i = resultat.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [resultat[i], resultat[j]] = [resultat[j], resultat[i]];
+  }
+
+  return resultat;
+}
+
 type RadioField = {
   label: string;
   field: string;
@@ -36,6 +48,8 @@ const RADIO_FIELDS: RadioField[] = [
 const REQUIRED_FIELDS = ['experience_lauze', 'casque', 'environnement_sonore'];
 
 export default function WelcomeForm() {
+  const [expertsMelanges] = useState(() => melanger(EXPERTS));
+
   const [expertId, setExpertId] = useState<number | null>(null);
   const [participant, setParticipant] = useState('');
   const [echantillons, setEchantillons] = useState('');
@@ -95,7 +109,8 @@ export default function WelcomeForm() {
         <div className="field">
           <label>Quelle expérimentation souhaitez-vous faire?</label>
           <div className="radio-group">
-            {EXPERTS.map(e => (
+            {/*{EXPERTS.map(e => (*/}
+            {expertsMelanges.map(e => (
               <button
                 key={e.id}
                 type="button"
