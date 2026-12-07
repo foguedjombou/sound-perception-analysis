@@ -293,7 +293,8 @@ export default function WelcomeForm() {
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      {!canStart && (expertId !== null || participant.trim().length > 0) && (
+      {/* {!canStart && (expertId !== null || participant.trim().length > 0) && (*/}
+      {!canStart && participant.trim().length > 0 && (
         <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '1rem' }}>
           Veuillez renseigner tous les champs obligatoires.
         </p>
