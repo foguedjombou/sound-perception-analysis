@@ -147,7 +147,7 @@ export default function WelcomeForm() {
         </div>
       </div>
     */}
-    
+    {/* 
       <div className="form-section">
         <h2 className="form-section-title">Expérimentation</h2>
       
@@ -155,7 +155,7 @@ export default function WelcomeForm() {
           Une expérimentation vous sera attribuée au démarrage de l'évaluation.
         </p>
       </div>
-
+     */}
       <hr className="divider" />
 
       {/* Informations générales */}
