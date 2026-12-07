@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { EXPERTS } from '@/lib/experts';
 
+{/*
 function melanger<T>(tableau: T[]): T[] {
   const resultat = [...tableau];
 
@@ -15,6 +16,7 @@ function melanger<T>(tableau: T[]): T[] {
 
   return resultat;
 }
+*/}
 
 type RadioField = {
   label: string;
@@ -48,9 +50,9 @@ const RADIO_FIELDS: RadioField[] = [
 const REQUIRED_FIELDS = ['experience_lauze', 'casque', 'environnement_sonore'];
 
 export default function WelcomeForm() {
-  const [expertsMelanges] = useState(() => melanger(EXPERTS));
+  {/* const [expertsMelanges] = useState(() => melanger(EXPERTS)); */}
 
-  const [expertId, setExpertId] = useState<number | null>(null);
+  {/* const [expertId, setExpertId] = useState<number | null>(null); */}
   const [participant, setParticipant] = useState('');
   const [echantillons, setEchantillons] = useState('');
   const [modeleCasque, setModeleCasque] = useState('');
@@ -63,21 +65,41 @@ export default function WelcomeForm() {
   const setRadio = (field: string, value: string) =>
     setRadios(prev => ({ ...prev, [field]: value }));
 
+  {/*
   const canStart =
     expertId !== null &&
+    participant.trim().length > 0 &&
+    REQUIRED_FIELDS.every(f => !!radios[f]);
+  */}
+  
+  const canStart =
     participant.trim().length > 0 &&
     REQUIRED_FIELDS.every(f => !!radios[f]);
 
   const start = async () => {
     if (!canStart) return;
+  
+    // Attribution aléatoire du questionnaire
+    const expertAttribue =
+      EXPERTS[Math.floor(Math.random() * EXPERTS.length)];
+  
+    setLoading(true);
+    setError('');
+  
+    try {
+{/*
+  const start = async () => {
+    if (!canStart) return;
     setLoading(true);
     setError('');
     try {
+      */}
       const res = await fetch('/api/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          expert_id: expertId,
+          {/* expert_id: expertId, */}
+          expert_id: expertAttribue.id,
           participant: participant.trim(),
           experience_lauze: radios.experience_lauze,
           experience_lauze_autre:
@@ -103,7 +125,7 @@ export default function WelcomeForm() {
 
   return (
     <div>
-      {/* Sélection de l'expert */}
+      {/* Sélection de l'expert
       <div className="form-section">
         <h2 className="form-section-title">Expérimentations</h2>
         <div className="field">
@@ -122,6 +144,15 @@ export default function WelcomeForm() {
             ))}
           </div>
         </div>
+      </div>
+    */}
+    
+      <div className="form-section">
+        <h2 className="form-section-title">Expérimentation</h2>
+      
+        <p>
+          Une expérimentation vous sera attribuée au démarrage de l'évaluation.
+        </p>
       </div>
 
       <hr className="divider" />
@@ -263,7 +294,7 @@ export default function WelcomeForm() {
 
       {!canStart && (expertId !== null || participant.trim().length > 0) && (
         <p style={{ fontSize: '0.82rem', color: 'var(--label)', marginBottom: '1rem' }}>
-          Veuillez sélectionner un expert et renseigner tous les champs obligatoires.
+          Veuillez renseigner tous les champs obligatoires.
         </p>
       )}
 
