@@ -98,7 +98,7 @@ export default function WelcomeForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          {/* expert_id: expertId, */}
+          // expert_id: expertId,
           expert_id: expertAttribue.id,
           participant: participant.trim(),
           experience_lauze: radios.experience_lauze,
